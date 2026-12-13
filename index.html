@@ -3124,6 +3124,444 @@ textarea {
 .slip-footer{margin-top:22px;padding-top:10px;border-top:1px solid #dbe3ed;text-align:center;font-size:9px;color:#8793a4}
 @media(max-width:560px){.salary-slip-overlay{padding:8px}.salary-slip-window{width:100%;max-height:96vh}.salary-slip-document{margin:8px auto;padding:14px;min-width:680px}.salary-slip-window{overflow:auto}.salary-slip-toolbar strong{font-size:11px}.salary-slip-toolbar button{height:31px;padding:0 8px;font-size:8px}}
 
+/* =========================================================
+   AI CALCULATOR NAV BUTTON (GLOWING BORDER SHINE, NO SHADOW)
+   ========================================================= */
+@property --calc-angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.calc-nav-btn {
+  position: relative;
+  border: 1.5px solid transparent !important;
+  background:
+    linear-gradient(var(--surface-2, #121622), var(--surface-2, #121622)) padding-box,
+    conic-gradient(from var(--calc-angle), #7c3aed, #06b6d4, #ec4899, #7c3aed) border-box !important;
+  color: #a78bfa !important;
+  animation: calcBorderSpin 3.2s linear infinite;
+  transition: transform 0.2s ease, color 0.2s ease;
+  box-shadow: none !important;
+}
+
+.calc-nav-btn:hover {
+  transform: translateY(-1px) scale(1.04);
+  color: #38bdf8 !important;
+}
+
+@keyframes calcBorderSpin {
+  to {
+    --calc-angle: 360deg;
+  }
+}
+
+.nav-icon.c-purple {
+  background: rgba(139, 92, 246, 0.14);
+  color: #a78bfa;
+}
+
+/* =========================================================
+   AI SMART EXPENSE & SALARY CALCULATOR LAYOUT
+   ========================================================= */
+.ai-calc-wrapper {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.ai-calc-panel,
+.ai-calc-pad-card {
+  background: #ffffff;
+  border: 1px solid rgba(71, 95, 133, 0.18);
+  border-radius: 18px;
+  padding: 18px;
+  color: #15223b;
+  box-shadow: none !important;
+}
+
+.ai-calc-search-box {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.ai-calc-search-input {
+  flex: 1;
+  min-width: 190px;
+  background: #0f172a;
+  border: 1px solid #334155;
+  color: #f8fafc;
+  border-radius: 10px;
+  padding: 10px 13px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  outline: none;
+}
+
+.ai-calc-search-input::placeholder {
+  color: #94a3b8;
+}
+
+.ai-calc-search-input:focus {
+  border-color: #60a5fa;
+  background: #111827;
+  color: #ffffff;
+}
+.ai-calc-subbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.ai-calc-mini-select,
+.ai-calc-date-input {
+  height: 34px;
+  padding: 0 9px;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #f8fbff;
+  color: #15223b;
+  font-size: 0.78rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.ai-calc-mini-select:focus,
+.ai-calc-date-input:focus {
+  border-color: #4e78ff;
+  background: #ffffff;
+}
+
+.ai-calc-date-sep {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.ai-calc-chip-row {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.ai-calc-chip {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1d4ed8;
+  cursor: pointer;
+}
+
+.ai-calc-chip.active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.ai-calc-screen {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+
+.ai-calc-formula-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: #ffffff;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.ai-calc-formula-input::placeholder {
+  color: #94a3b8;
+}
+
+.ai-calc-live-result-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed rgba(148, 163, 184, 0.35);
+  padding-top: 8px;
+}
+
+.ai-calc-live-label {
+  font-size: 0.78rem;
+  color: #e2e8f0;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.ai-calc-live-total {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #4ade80;
+  font-variant-numeric: tabular-nums;
+}
+
+.ai-calc-tape-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.ai-calc-tape-list {
+  max-height: 270px;
+  overflow-y: auto;
+  border: 1px solid #1e293b;
+  border-radius: 12px;
+  background: #0f172a;
+}
+
+.ai-calc-tape-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #1e293b;
+  font-size: 0.85rem;
+}
+
+.ai-calc-tape-item:last-child {
+  border-bottom: none;
+}
+
+.ai-calc-tape-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-calc-tape-title {
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.ai-calc-tape-sub {
+  font-size: 0.75rem;
+  color: #cbd5e1;
+}
+
+.ai-calc-badge {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 999px;
+  margin-left: 6px;
+}
+
+.ai-calc-badge.salary,
+.ai-calc-badge.other-income {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.ai-calc-badge.expense {
+  background: #ffe4e6;
+  color: #be123c;
+}
+
+.ai-calc-badge.saving {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.ai-calc-badge.manual-entry {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.ai-calc-amt-salary,
+.ai-calc-amt-other-income {
+  font-weight: 800;
+  color: #16a34a;
+  white-space: nowrap;
+}
+
+.ai-calc-amt-expense {
+  font-weight: 800;
+  color: #e11d48;
+  white-space: nowrap;
+}
+
+.ai-calc-amt-saving {
+  font-weight: 800;
+  color: #2563eb;
+  white-space: nowrap;
+}
+
+.ai-calc-amt-manual-entry {
+  font-weight: 800;
+  color: #15223b;
+  white-space: nowrap;
+}
+
+.ai-calc-keypad {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 9px;
+}
+
+.ai-key-btn {
+  padding: 14px 8px;
+  border-radius: 12px;
+  border: 1px solid #334155;
+  background: #0f172a;
+  color: #ffffff;
+  font-size: 1.08rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  box-shadow: none !important;
+}
+
+.ai-key-btn:hover {
+  background: #1e293b;
+  border-color: #60a5fa;
+  color: #ffffff;
+}
+
+.ai-key-btn:active {
+  transform: scale(0.97);
+}
+
+.ai-key-btn.op {
+  color: #1e3a8a;
+  background: #e0f2fe;
+  border-color: #93c5fd;
+}
+
+.ai-key-btn.danger {
+  color: #991b1b;
+  background: #fee2e2;
+  border-color: #fca5a5;
+}
+
+.ai-key-btn.accent {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #1d4ed8;
+}
+
+.ai-calc-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.ai-calc-action-btn {
+  flex: 1;
+  min-width: 112px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 11px;
+  border-radius: 9px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid #3b82f6;
+  background: #1d4ed8;
+  color: #ffffff;
+  box-shadow: none !important;
+}
+
+.ai-calc-action-btn:hover {
+  background: #1e40af;
+  border-color: #2563eb;
+  color: #ffffff;
+}
+
+.ai-calc-action-btn.pdf {
+  background: #047857;
+  border-color: #059669;
+  color: #ffffff;
+}
+
+.ai-calc-action-btn.pdf:hover {
+  background: #065f46;
+  border-color: #047857;
+  color: #ffffff;
+}
+
+/* Invoice Preview Modal */
+.calc-invoice-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 8, 15, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 14px;
+}
+
+.calc-invoice-backdrop.open {
+  display: flex;
+}
+
+.calc-invoice-modal {
+  width: 100%;
+  max-width: 620px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: #0f1420;
+  border: 1px solid rgba(139, 92, 246, 0.35);
+  border-radius: 16px;
+  padding: 20px;
+  color: #f1f5f9;
+  box-shadow: none !important;
+}
+
+.calc-invoice-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0;
+  font-size: 0.85rem;
+}
+
+.calc-invoice-table th,
+.calc-invoice-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: left;
+}
+
+.calc-invoice-table th {
+  color: #94a3b8;
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (max-width: 900px) {
+  .ai-calc-wrapper {
+    grid-template-columns: 1fr;
+  }
+}
+
 </style>
 </head>
 
@@ -3359,6 +3797,14 @@ textarea {
   </span>
   <span>PF Manage</span>
 </a>
+<a href="#calculator"
+   class="nav-item"
+   data-section="calculator">
+  <span class="nav-icon c-purple">
+    <i data-lucide="calculator"></i>
+  </span>
+  <span>Calculator</span>
+</a>
 <div class="nav-label">
   Account
 </div>
@@ -3420,6 +3866,15 @@ textarea {
   title="Enable Notifications"
 >
   <i data-lucide="bell"></i>
+</button>
+<button
+  class="icon-btn calc-nav-btn"
+  id="topCalcButton"
+  onclick="showSection('calculator')"
+  aria-label="Open AI Calculator"
+  title="AI Smart Calculator"
+>
+  <i data-lucide="calculator"></i>
 </button>
 <button
   class="icon-btn logout-btn"
@@ -3545,6 +4000,7 @@ textarea {
         </div>
 
       </section>
+      
 
       <!-- SUMMARY -->
       <section class="summary-grid">
@@ -5707,6 +6163,10 @@ renderOtherIncomePage();
   section === "pf"
 ) {
   renderPFPage();
+} else if (
+  section === "calculator"
+) {
+  renderCalculatorPage();
 } else if (
   section === "profile"
 ) {
@@ -9441,11 +9901,711 @@ firebaseMessaging.onMessage(payload => {
       });
     }
 
-    if (typeof showToast === "function") {
+   if (typeof showToast === "function") {
       showToast(body);
     }
   });
-</script>
 
+/* =========================================================
+   MOBILE LEFT-TO-RIGHT SWIPE TO OPEN/CLOSE SIDEBAR
+   ========================================================= */
+(function initMobileSidebarSwipe() {
+  let touchStartX = 0;
+  let touchStartY = 0;
+
+  document.addEventListener("touchstart", (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }, { passive: true });
+
+  document.addEventListener("touchend", (e) => {
+    if (window.innerWidth > 780) return;
+    if (!e.changedTouches || e.changedTouches.length !== 1) return;
+
+    const deltaX = e.changedTouches[0].clientX - touchStartX;
+    const deltaY = Math.abs(e.changedTouches[0].clientY - touchStartY);
+    const sidebar = document.getElementById("sidebar");
+    const authHidden = document.getElementById("authScreen")?.classList.contains("hidden");
+
+    if (!sidebar || !authHidden || deltaY > 60) return;
+
+    // Left edge (0-45px) se right swipe -> Sidebar Open
+    if (touchStartX <= 45 && deltaX > 65 && !sidebar.classList.contains("open")) {
+      openSidebar();
+    }
+    // Sidebar open ho aur left swipe karein -> Sidebar Close
+    else if (sidebar.classList.contains("open") && deltaX < -65) {
+      closeSidebar();
+    }
+  }, { passive: true });
+})();
+
+/* =========================================================
+   AI SMART EXPENSE & SALARY CALCULATOR (LIVE + DB + PDF)
+   ========================================================= */
+let calcMatchedItems = [];
+let calcCurrentMode = "manual"; // "manual" | "search"
+let calcLastTotal = 0;
+let calcTypeFilter = "all";
+let calcPeriodFilter = "all";
+
+function getCalcTypeKey(type) {
+  const t = String(type || "").toLowerCase();
+  if (t.includes("other")) return "other-income";
+  if (t.includes("salary") || t.includes("income")) return "salary";
+  if (t.includes("expense")) return "expense";
+  if (t.includes("saving")) return "saving";
+  return "manual-entry";
+}
+
+function getCalcAmountColorClass(type) {
+  return `ai-calc-amt-${getCalcTypeKey(type)}`;
+}
+
+function renderCalculatorPage() {
+  const section = document.getElementById("sectionView");
+  if (!section) return;
+
+  section.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h2>Smart Calculator</h2>
+        <p>Calculate values, filter records by type or period, and generate invoices</p>
+      </div>
+    </div>
+
+    <div class="ai-calc-wrapper">
+      <div class="ai-calc-panel">
+        <div class="ai-calc-search-box">
+          <input
+            type="text"
+            id="calcSmartSearch"
+            class="ai-calc-search-input"
+            placeholder="Search keyword, category, note, month (YYYY-MM)..."
+            oninput="runSmartCalcSearch()"
+          />
+          <button
+            type="button"
+            class="ai-calc-action-btn"
+            style="flex: 0 0 auto; min-width: auto;"
+            onclick="clearCalcSearch()"
+          >
+            Clear
+          </button>
+        </div>
+
+        <div class="ai-calc-subbar">
+          <select
+            id="calcTypeSelect"
+            class="ai-calc-mini-select"
+            onchange="calcTypeFilter = this.value; syncTypeChips(); runSmartCalcSearch();"
+          >
+            <option value="all">All Types</option>
+            <option value="salary">Salary & Income</option>
+            <option value="expense">Expense</option>
+            <option value="saving">Saving</option>
+          </select>
+
+          <select
+            id="calcPeriodSelect"
+            class="ai-calc-mini-select"
+            onchange="calcPeriodFilter = this.value; runSmartCalcSearch();"
+          >
+            <option value="all">All Periods</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+            <option value="yearly">Yearly</option>
+          </select>
+
+          <span class="ai-calc-date-sep">From</span>
+          <input
+            type="date"
+            id="calcFromDate"
+            class="ai-calc-date-input"
+            onchange="runSmartCalcSearch()"
+          />
+          <span class="ai-calc-date-sep">To</span>
+          <input
+            type="date"
+            id="calcToDate"
+            class="ai-calc-date-input"
+            onchange="runSmartCalcSearch()"
+          />
+        </div>
+
+        <div class="ai-calc-chip-row" id="calcTypeChips">
+          <button type="button" class="ai-calc-chip active" data-type="all" onclick="selectCalcTypeChip('all')">All</button>
+          <button type="button" class="ai-calc-chip" data-type="salary" onclick="selectCalcTypeChip('salary')">Salary</button>
+          <button type="button" class="ai-calc-chip" data-type="expense" onclick="selectCalcTypeChip('expense')">Expense</button>
+          <button type="button" class="ai-calc-chip" data-type="saving" onclick="selectCalcTypeChip('saving')">Saving</button>
+        </div>
+
+        <div class="ai-calc-screen">
+          <input
+            type="text"
+            id="calcFormulaInput"
+            class="ai-calc-formula-input"
+            value=""
+            placeholder="Enter expression or numbers..."
+            oninput="recalculateLiveExpression()"
+          />
+          <div class="ai-calc-live-result-row">
+            <span class="ai-calc-live-label" id="calcStatusLabel">Live Total</span>
+            <span class="ai-calc-live-total" id="calcLiveTotal">₹0.00</span>
+          </div>
+        </div>
+
+        <div class="ai-calc-tape-header">
+          <span id="calcMatchedCount">0 items matched</span>
+          <span id="calcSourceTag">Calculator</span>
+        </div>
+        <div class="ai-calc-tape-list" id="calcBreakdownList">
+          <div class="ai-calc-tape-item">
+            <div class="ai-calc-tape-meta">
+              <span class="ai-calc-tape-title">No items loaded</span>
+              <span class="ai-calc-tape-sub">Use keypad or search records</span>
+            </div>
+            <span class="ai-calc-amt-manual-entry">₹0.00</span>
+          </div>
+        </div>
+
+       <div class="ai-calc-actions">
+          <button type="button" class="ai-calc-action-btn" style="padding:7px 11px;font-size:0.78rem;min-width:110px;" onclick="openCalcInvoiceModal()">
+            <i data-lucide="file-text"></i>
+            <span>Invoice View</span>
+          </button>
+          <button type="button" class="ai-calc-action-btn pdf" style="padding:7px 11px;font-size:0.78rem;min-width:110px;" onclick="downloadCalcInvoicePDF()">
+            <i data-lucide="download"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="ai-calc-pad-card">
+        <div class="ai-calc-keypad">
+          <button type="button" class="ai-key-btn danger" onclick="calcKeyPress('C')">C</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress('(')">(</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress(')')">)</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress('/')">÷</button>
+
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('7')">7</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('8')">8</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('9')">9</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress('*')">×</button>
+
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('4')">4</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('5')">5</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('6')">6</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress('-')">−</button>
+
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('1')">1</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('2')">2</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('3')">3</button>
+          <button type="button" class="ai-key-btn op" onclick="calcKeyPress('+')">+</button>
+
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('00')">00</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('0')">0</button>
+          <button type="button" class="ai-key-btn" onclick="calcKeyPress('.')">.</button>
+          <button type="button" class="ai-key-btn accent" onclick="calcKeyPress('BACK')">⌫</button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  calcMatchedItems = [];
+  calcCurrentMode = "manual";
+  calcLastTotal = 0;
+  calcTypeFilter = "all";
+  calcPeriodFilter = "all";
+  lucide.createIcons();
+}
+
+function syncTypeChips() {
+  document.querySelectorAll("#calcTypeChips .ai-calc-chip").forEach(btn => {
+    btn.classList.toggle("active", btn.dataset.type === calcTypeFilter);
+  });
+}
+
+function selectCalcTypeChip(type) {
+  calcTypeFilter = type;
+  const sel = document.getElementById("calcTypeSelect");
+  if (sel) sel.value = type;
+  syncTypeChips();
+  runSmartCalcSearch();
+}
+
+function clearCalcSearch() {
+  const searchInput = document.getElementById("calcSmartSearch");
+  const formulaInput = document.getElementById("calcFormulaInput");
+  const fromInput = document.getElementById("calcFromDate");
+  const toInput = document.getElementById("calcToDate");
+  const typeSel = document.getElementById("calcTypeSelect");
+  const periodSel = document.getElementById("calcPeriodSelect");
+
+  if (searchInput) searchInput.value = "";
+  if (formulaInput) formulaInput.value = "";
+  if (fromInput) fromInput.value = "";
+  if (toInput) toInput.value = "";
+  if (typeSel) typeSel.value = "all";
+  if (periodSel) periodSel.value = "all";
+
+  calcTypeFilter = "all";
+  calcPeriodFilter = "all";
+  calcMatchedItems = [];
+  calcCurrentMode = "manual";
+  syncTypeChips();
+  recalculateLiveExpression();
+}
+
+function getAllUnifiedRecordsForCalc() {
+  const rows = [];
+
+  (salaryRows || []).forEach(p => {
+    rows.push({
+      date: p.salary_date || "",
+      type: "Salary",
+      category: p.source || "Monthly Salary",
+      note: p.note || (p.salary_month ? `Month: ${p.salary_month}` : ""),
+      amount: Number(p.amount) || 0
+    });
+  });
+
+  (otherIncomeRows || []).forEach(o => {
+    rows.push({
+      date: o.income_date || "",
+      type: "Other Income",
+      category: o.source || "Other Income",
+      note: o.note || (o.income_month ? `Month: ${o.income_month}` : ""),
+      amount: Number(o.amount) || 0
+    });
+  });
+
+  (expenseRows || []).forEach(e => {
+    rows.push({
+      date: e.expense_date || "",
+      type: "Expense",
+      category: e.category || "Expense",
+      note: e.note || "",
+      amount: Number(e.amount) || 0
+    });
+  });
+
+  (savingRows || []).forEach(s => {
+    rows.push({
+      date: s.saving_date || "",
+      type: "Saving",
+      category: s.source || "Saving",
+      note: s.note || "",
+      amount: Number(s.amount) || 0
+    });
+  });
+
+  return rows;
+}
+
+function matchesCalcPeriod(dateStr, period) {
+  if (!period || period === "all") return true;
+  if (!dateStr) return false;
+  const d = new Date(dateStr + "T00:00:00");
+  if (Number.isNaN(d.getTime())) return false;
+  const now = new Date();
+  now.setHours(0, 0, 0, 0);
+
+  if (period === "yearly") {
+    return d.getFullYear() === now.getFullYear();
+  }
+  if (period === "monthly") {
+    return d.getFullYear() === now.getFullYear() && d.getMonth() === now.getMonth();
+  }
+  if (period === "weekly") {
+    const startOfWeek = new Date(now);
+    startOfWeek.setDate(now.getDate() - now.getDay());
+    const endOfWeek = new Date(startOfWeek);
+    endOfWeek.setDate(startOfWeek.getDate() + 6);
+    return d >= startOfWeek && d <= endOfWeek;
+  }
+  return true;
+}
+
+function runSmartCalcSearch() {
+  const rawQuery = (document.getElementById("calcSmartSearch")?.value || "").trim().toLowerCase();
+  const fromDate = document.getElementById("calcFromDate")?.value || "";
+  const toDate = document.getElementById("calcToDate")?.value || "";
+  const formulaInput = document.getElementById("calcFormulaInput");
+  const statusEl = document.getElementById("calcStatusLabel");
+  const countEl = document.getElementById("calcMatchedCount");
+  const tagEl = document.getElementById("calcSourceTag");
+  const listEl = document.getElementById("calcBreakdownList");
+
+  const hasFilter = Boolean(
+    rawQuery ||
+    fromDate ||
+    toDate ||
+    calcTypeFilter !== "all" ||
+    calcPeriodFilter !== "all"
+  );
+
+  if (!hasFilter) {
+    calcCurrentMode = "manual";
+    calcMatchedItems = [];
+    if (formulaInput) formulaInput.value = "";
+    recalculateLiveExpression();
+    return;
+  }
+
+  calcCurrentMode = "search";
+  const allRecords = getAllUnifiedRecordsForCalc();
+  const tokens = rawQuery.split(/\s+/).filter(Boolean);
+
+  const matched = allRecords.filter(item => {
+    const itemTypeLower = String(item.type || "").toLowerCase();
+    if (calcTypeFilter === "salary") {
+      if (!itemTypeLower.includes("salary") && !itemTypeLower.includes("income")) return false;
+    } else if (calcTypeFilter === "expense") {
+      if (!itemTypeLower.includes("expense")) return false;
+    } else if (calcTypeFilter === "saving") {
+      if (!itemTypeLower.includes("saving")) return false;
+    }
+
+    if (!matchesCalcPeriod(item.date, calcPeriodFilter)) return false;
+
+    if (fromDate && (!item.date || item.date < fromDate)) return false;
+    if (toDate && (!item.date || item.date > toDate)) return false;
+
+    if (tokens.length > 0) {
+      const hay = `${item.date} ${item.type} ${item.category} ${item.note}`.toLowerCase();
+      return tokens.every(k => hay.includes(k));
+    }
+
+    return true;
+  });
+
+  calcMatchedItems = matched;
+
+  if (!matched.length) {
+    if (formulaInput) formulaInput.value = "0";
+    statusEl.textContent = "Filtered Total";
+    tagEl.textContent = "Records";
+    countEl.textContent = "0 items matched";
+    listEl.innerHTML = `
+      <div class="ai-calc-tape-item">
+        <div class="ai-calc-tape-meta">
+          <span class="ai-calc-tape-title">No matching records</span>
+          <span class="ai-calc-tape-sub">Adjust search, type, period, or date range</span>
+        </div>
+        <span class="ai-calc-amt-manual-entry">₹0.00</span>
+      </div>`;
+    recalculateLiveExpression();
+    return;
+  }
+
+  const expression = matched.map(m => m.amount).join("+");
+  if (formulaInput) formulaInput.value = expression;
+  statusEl.textContent = "Filtered Total";
+  tagEl.textContent = "Records";
+  countEl.textContent = `${matched.length} item${matched.length > 1 ? "s" : ""} matched`;
+
+  listEl.innerHTML = matched.map(m => {
+    const typeKey = getCalcTypeKey(m.type);
+    const amtClass = getCalcAmountColorClass(m.type);
+    return `
+      <div class="ai-calc-tape-item">
+        <div class="ai-calc-tape-meta">
+          <span class="ai-calc-tape-title">
+            ${escapeHTML(m.category)}
+            <span class="ai-calc-badge ${typeKey}">${escapeHTML(m.type)}</span>
+          </span>
+          <span class="ai-calc-tape-sub">${formatDate(m.date)}${m.note ? " • " + escapeHTML(m.note) : ""}</span>
+        </div>
+        <span class="${amtClass}">${formatMoney(m.amount)}</span>
+      </div>
+    `;
+  }).join("");
+
+  recalculateLiveExpression();
+}
+
+function calcKeyPress(key) {
+  const input = document.getElementById("calcFormulaInput");
+  if (!input) return;
+
+  if (key === "C") {
+    input.value = "";
+    calcMatchedItems = [];
+    calcCurrentMode = "manual";
+    recalculateLiveExpression();
+    return;
+  }
+
+  if (key === "BACK") {
+    input.value = input.value.slice(0, -1);
+    recalculateLiveExpression();
+    return;
+  }
+
+  input.value += key;
+  recalculateLiveExpression();
+}
+
+function safeEvalMathExpression(expr) {
+  const cleaned = String(expr || "")
+    .replace(/×/g, "*")
+    .replace(/÷/g, "/")
+    .replace(/−/g, "-")
+    .replace(/₹/g, "")
+    .replace(/,/g, "")
+    .trim();
+
+  if (!cleaned) return 0;
+  if (!/^[0-9+\-*/().\s]+$/.test(cleaned)) return NaN;
+
+  try {
+    const val = Function(`"use strict"; return (${cleaned});`)();
+    return typeof val === "number" && Number.isFinite(val) ? val : NaN;
+  } catch {
+    return NaN;
+  }
+}
+
+function recalculateLiveExpression() {
+  const input = document.getElementById("calcFormulaInput");
+  const totalEl = document.getElementById("calcLiveTotal");
+  const statusEl = document.getElementById("calcStatusLabel");
+  const countEl = document.getElementById("calcMatchedCount");
+  const tagEl = document.getElementById("calcSourceTag");
+  const listEl = document.getElementById("calcBreakdownList");
+  if (!input || !totalEl) return;
+
+  const expr = input.value.trim();
+  const val = safeEvalMathExpression(expr);
+
+  if (Number.isNaN(val)) {
+    totalEl.textContent = "Invalid";
+    calcLastTotal = 0;
+    return;
+  }
+
+  calcLastTotal = val;
+  totalEl.textContent = formatMoney(val);
+
+  if (calcCurrentMode === "manual") {
+    statusEl.textContent = "Live Total";
+    tagEl.textContent = "Calculator";
+
+    if (!expr) {
+      countEl.textContent = "0 items matched";
+      listEl.innerHTML = `
+        <div class="ai-calc-tape-item">
+          <div class="ai-calc-tape-meta">
+            <span class="ai-calc-tape-title">No items loaded</span>
+            <span class="ai-calc-tape-sub">Use keypad or search records</span>
+          </div>
+          <span class="ai-calc-amt-manual-entry">₹0.00</span>
+        </div>`;
+    } else {
+      const parts = expr.split("+").map(s => s.trim()).filter(Boolean);
+      countEl.textContent = `${parts.length} term${parts.length > 1 ? "s" : ""} in expression`;
+      listEl.innerHTML = `
+        <div class="ai-calc-tape-item">
+          <div class="ai-calc-tape-meta">
+            <span class="ai-calc-tape-title">Expression</span>
+            <span class="ai-calc-tape-sub">${escapeHTML(expr)}</span>
+          </div>
+          <span class="ai-calc-amt-manual-entry">${formatMoney(val)}</span>
+        </div>`;
+    }
+  }
+}
+
+function getCalcInvoiceRows() {
+  if (calcCurrentMode === "search" && calcMatchedItems.length > 0) {
+    return calcMatchedItems;
+  }
+
+  const expr = (document.getElementById("calcFormulaInput")?.value || "").trim();
+  if (!expr) return [];
+
+  const today = new Date().toISOString().slice(0, 10);
+  const plusParts = expr.split("+").map(p => p.trim()).filter(Boolean);
+  if (plusParts.length > 1 && plusParts.every(p => !Number.isNaN(safeEvalMathExpression(p)))) {
+    return plusParts.map((part, idx) => ({
+      date: today,
+      type: "Calculation",
+      category: `Item ${idx + 1}`,
+      note: `Expression: ${part}`,
+      amount: safeEvalMathExpression(part)
+    }));
+  }
+
+  const singleVal = safeEvalMathExpression(expr);
+  if (!Number.isNaN(singleVal)) {
+    return [{
+      date: today,
+      type: "Calculation",
+      category: "Calculated Total",
+      note: expr,
+      amount: singleVal
+    }];
+  }
+
+  return [];
+}
+
+function openCalcInvoiceModal() {
+  const modal = document.getElementById("calcInvoiceModal");
+  const tbody = document.getElementById("calcInvoiceTableBody");
+  const meta = document.getElementById("calcInvoiceMeta");
+  const grandTotalEl = document.getElementById("calcInvoiceGrandTotal");
+  if (!modal || !tbody) return;
+
+  const rows = getCalcInvoiceRows();
+  const queryLabel = (document.getElementById("calcSmartSearch")?.value || "").trim();
+  const fromDate = document.getElementById("calcFromDate")?.value || "";
+  const toDate = document.getElementById("calcToDate")?.value || "";
+  const exprLabel = (document.getElementById("calcFormulaInput")?.value || "").trim();
+
+  const partsMeta = [];
+  if (calcTypeFilter !== "all") partsMeta.push(`Type: ${calcTypeFilter}`);
+  if (calcPeriodFilter !== "all") partsMeta.push(`Period: ${calcPeriodFilter}`);
+  if (fromDate || toDate) partsMeta.push(`Range: ${fromDate || "..."} to ${toDate || "..."}`);
+  if (queryLabel) partsMeta.push(`Search: "${queryLabel}"`);
+  if (!partsMeta.length && exprLabel) partsMeta.push(`Formula: ${exprLabel}`);
+  partsMeta.push(`Date: ${formatDate(new Date().toISOString().slice(0, 10))}`);
+
+  meta.textContent = partsMeta.join(" • ");
+
+  if (!rows.length) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#94a3b8;">No calculation items available.</td></tr>`;
+  } else {
+    tbody.innerHTML = rows.map((r, idx) => {
+      const typeKey = getCalcTypeKey(r.type);
+      const amtClass = getCalcAmountColorClass(r.type);
+      return `
+        <tr>
+          <td>${idx + 1}</td>
+          <td>${formatDate(r.date)}</td>
+          <td>
+            <strong>${escapeHTML(r.category)}</strong>
+            <span class="ai-calc-badge ${typeKey}">${escapeHTML(r.type)}</span>
+          </td>
+          <td>${escapeHTML(r.note || "-")}</td>
+          <td style="text-align:right;" class="${amtClass}">${formatMoney(r.amount)}</td>
+        </tr>
+      `;
+    }).join("");
+  }
+
+  grandTotalEl.textContent = formatMoney(calcLastTotal);
+  modal.classList.add("open");
+}
+
+function closeCalcInvoiceModal() {
+  document.getElementById("calcInvoiceModal")?.classList.remove("open");
+}
+
+function downloadCalcInvoicePDF() {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    showToast("PDF library not loaded.");
+    return;
+  }
+
+  const rows = getCalcInvoiceRows();
+  if (!rows.length) {
+    showToast("Calculate or search something first.");
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const queryLabel = (document.getElementById("calcSmartSearch")?.value || "").trim();
+  const exprLabel = (document.getElementById("calcFormulaInput")?.value || "").trim();
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(16);
+  doc.setTextColor(21, 34, 59);
+  doc.text("MY PAISA - CALCULATION INVOICE", 14, 18);
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9.5);
+  doc.setTextColor(90, 105, 130);
+  doc.text(`Generated Date: ${new Date().toLocaleDateString("en-IN")}`, 14, 25);
+  doc.text(queryLabel ? `Search Filter: ${queryLabel}` : `Formula: ${exprLabel}`, 14, 30);
+
+  const tableBody = rows.map((r, i) => [
+    String(i + 1),
+    formatDate(r.date),
+    `${r.category} (${r.type})`,
+    r.note || "-",
+    `Rs. ${Number(r.amount || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
+  ]);
+
+  doc.autoTable({
+    startY: 36,
+    theme: "grid",
+    head: [["#", "Date", "Category / Type", "Note", "Amount"]],
+    body: tableBody,
+    headStyles: { fillColor: [78, 120, 255], textColor: 255, fontStyle: "bold" },
+    styles: { font: "helvetica", fontSize: 8.5, cellPadding: 2.5 },
+    columnStyles: { 4: { halign: "right", fontStyle: "bold" } }
+  });
+
+  const finalY = doc.lastAutoTable.finalY + 8;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(22, 152, 102);
+  doc.text(
+    `Grand Total: Rs. ${Number(calcLastTotal || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
+    196,
+    finalY,
+    { align: "right" }
+  );
+
+  doc.save(`MyPaisa-Calculator-Invoice-${Date.now()}.pdf`);
+  showToast("Calculator Invoice PDF downloaded!");
+}
+</script>
+<!-- AI Calculator Invoice Preview Modal -->
+<div id="calcInvoiceModal" class="calc-invoice-backdrop" onclick="if(event.target===this) closeCalcInvoiceModal()">
+  <div class="calc-invoice-modal">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; border-bottom:1px solid rgba(255,255,255,0.08); padding-bottom:12px;">
+      <div>
+        <h3 style="margin:0; font-size:1.1rem;">Calculation Summary & Invoice</h3>
+        <p id="calcInvoiceMeta" style="margin:4px 0 0; font-size:0.78rem; color:#94a3b8;"></p>
+      </div>
+      <button type="button" class="ai-key-btn danger" style="padding:8px 12px; font-size:0.85rem;" onclick="closeCalcInvoiceModal()">✕</button>
+    </div>
+
+    <div style="overflow-x:auto;">
+      <table class="calc-invoice-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Date</th>
+            <th>Type / Category</th>
+            <th>Details</th>
+            <th style="text-align:right;">Amount</th>
+          </tr>
+        </thead>
+        <tbody id="calcInvoiceTableBody"></tbody>
+      </table>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; padding-top:10px; border-top:1px solid rgba(255,255,255,0.1); flex-wrap:wrap; gap:10px;">
+      <div>
+        <span style="font-size:0.82rem; color:#94a3b8;">Grand Total:</span>
+        <strong id="calcInvoiceGrandTotal" style="font-size:1.25rem; color:#34d399; margin-left:6px;">₹0.00</strong>
+      </div>
+     <div style="display:flex; gap:6px; align-items:center;">
+<button type="button" onclick="downloadCalcInvoicePDF()" style="display:inline-flex; align-items:center; justify-content:center; width:auto; min-width:auto; flex:0 0 auto; height:28px; padding:0 11px; font-size:12px; font-weight:600; line-height:1; border-radius:7px; border:1px solid #059669; background:#047857; color:#ffffff; white-space:nowrap; box-shadow:none;">
+          Download PDF
+        </button>
+        <button type="button" class="ai-calc-action-btn" style="min-width:auto; padding:6px 10px; font-size:0.75rem;" onclick="closeCalcInvoiceModal()">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
 </body>
 </html>   
