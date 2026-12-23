@@ -8072,6 +8072,70 @@ async function loadAttendanceData(){
     const autoResult=await applyAutoAttendance();
     if(!autoResult)return;
   }
+ const DEFAULT_2027_HOLIDAYS = {
+    "2027-01-26": "Republic Day",
+    "2027-02-20": "Sant Ravidas Jayanti",
+    "2027-03-22": "Holi",
+    "2027-05-01": "May Day",
+    "2027-05-17": "Bakrid",
+    "2027-08-15": "Independence Day",
+    "2027-08-17": "Raksha Bandhan",
+    "2027-08-25": "Janmashtami",
+    "2027-10-02": "Gandhi Jayanti",
+    "2027-10-08": "Maha Navami",
+    "2027-10-09": "Dussehra / Vijayadashami",
+    "2027-10-29": "Diwali"
+  };
+
+  async function applyDefault2027Holidays(year, monthIndex, existingRows) {
+    if (year !== 2027 || !currentUser) return existingRows;
+    const prefix = `2027-${String(monthIndex + 1).padStart(2, "0")}-`;
+    const monthHolidays = Object.entries(DEFAULT_2027_HOLIDAYS).filter(([d]) => d.startsWith(prefix));
+    if (!monthHolidays.length) return existingRows;
+
+    const existingMap = new Map((existingRows || []).map(r => [r.attendance_date, r]));
+    const dismissedKey = `mypaisa_2027_holiday_cleared_${currentUser.id}`;
+    const clearedSet = new Set(JSON.parse(localStorage.getItem(dismissedKey) || "[]"));
+
+    const toInsert = monthHolidays
+      .filter(([dateStr]) => !existingMap.has(dateStr) && !clearedSet.has(dateStr))
+      .map(([dateStr, holidayName]) => ({
+        user_id: currentUser.id,
+        attendance_date: dateStr,
+        status: "holiday",
+        leave_type: null,
+        in_time: "-",
+        out_time: "-",
+        working_hr: null,
+        late_min: null,
+        note: holidayName,
+        updated_at: new Date().toISOString()
+      }));
+
+    if (!toInsert.length) return existingRows;
+
+    const { error } = await db
+      .from("attendance")
+      .upsert(toInsert, { onConflict: "user_id,attendance_date", ignoreDuplicates: true });
+
+    if (error) {
+      console.error("2027 default holiday seed error:", error);
+      const merged = [...(existingRows || [])];
+      toInsert.forEach(item => merged.push(item));
+      return merged.sort((a, b) => a.attendance_date.localeCompare(b.attendance_date));
+    }
+
+    const { data: refreshed } = await db
+      .from("attendance")
+      .select("*")
+      .eq("user_id", currentUser.id)
+      .gte("attendance_date", `${year}-${String(monthIndex + 1).padStart(2, "0")}-01`)
+      .lte("attendance_date", `${year}-${String(monthIndex + 1).padStart(2, "0")}-${String(new Date(year, monthIndex + 1, 0).getDate()).padStart(2, "0")}`)
+      .order("attendance_date", { ascending: true });
+
+    return refreshed || existingRows;
+  }
+
   const start=`${attendanceYear}-${String(attendanceMonth+1).padStart(2,"0")}-01`;
   const endDate=new Date(attendanceYear,attendanceMonth+1,0);
   const end=`${attendanceYear}-${String(attendanceMonth+1).padStart(2,"0")}-${String(endDate.getDate()).padStart(2,"0")}`;
@@ -8091,8 +8155,8 @@ async function loadAttendanceData(){
     showToast("Attendance summary error: "+allResult.error.message);
     return;
   }
-  attendanceRows=monthResult.data||[];
-  attendanceAllRows=allResult.data||[];
+  attendanceRows = await applyDefault2027Holidays(attendanceYear, attendanceMonth, monthResult.data || []);
+  attendanceAllRows = allResult.data || [];
   renderAttendancePage();
 }
 
