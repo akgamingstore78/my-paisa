@@ -6440,18 +6440,11 @@ const savings=savingRows.filter(item=>
 item.funding_source==="other_income"&&
 String(item.saving_date||"").slice(0,7)===month
 );
-const allMonths=[...new Set([
-...otherIncomeRows.map(r=>r.income_month||String(r.income_date||"").slice(0,7)),
-...expenseRows.filter(r=>(r.funding_source||"salary")==="other_income").map(r=>String(r.expense_date||"").slice(0,7)),
-...savingRows.filter(r=>r.funding_source==="other_income").map(r=>String(r.saving_date||"").slice(0,7))
-)].filter(m=>/^\d{4}-\d{2}$/.test(m));
-const carryMap=getOtherIncomeCarryMap(allMonths);
-const monthMeta=carryMap.get(month)||{carryIn:0,forwardedToNext:0,hasNextMonth:false};
 const totalIncome=incomeRows.reduce((sum,item)=>sum+Number(item.amount||0),0);
 const totalExpense=expenses.reduce((sum,item)=>sum+Number(item.amount||0),0);
 const totalSaving=savings.reduce((sum,item)=>sum+Number(item.amount||0),0);
-const balance=Math.max(0,monthMeta.carryIn+totalIncome-totalExpense-totalSaving);
-return{month,incomeRows,expenses,savings,carryIn:monthMeta.carryIn,forwardedToNext:monthMeta.forwardedToNext,hasNextMonth:monthMeta.hasNextMonth,totalIncome,totalExpense,totalSaving,balance};
+const balance=Math.max(0,totalIncome-totalExpense-totalSaving);
+return{month,incomeRows,expenses,savings,totalIncome,totalExpense,totalSaving,balance};
 }
 function getOtherIncomeStatementHTML(row){
 const data=getOtherIncomeStatementData(row);
