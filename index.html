@@ -1831,13 +1831,86 @@ textarea {
   justify-content:space-between;
   gap:14px;
 }
-.attendance-head-left{
+.attendance-head-actions{
   display:flex;
   align-items:center;
+  gap:8px;
+  flex-shrink:0;
+}
+.att-search-wrap{
+  position:relative;
+  display:inline-flex;
+  align-items:center;
+}
+.att-search-btn{
+  height:30px;
+  padding:0 12px;
+  border-radius:999px;
+  border:1.5px solid #38bdf8;
+  background:linear-gradient(135deg,#e0f2fe 0%,#ede9fe 52%,#dcfce7 100%);
+  color:#15223b;
+  font-size:11px;
+  font-weight:800;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  white-space:nowrap;
+  box-shadow:none;
+}
+.att-search-popover{
+  position:fixed;
+  top:50%;
+  left:50%;
+  right:auto;
+  transform:translate(-50%,-50%);
+  width:min(420px,92vw);
+  z-index:1200;
+  padding:14px;
+  border-radius:16px;
+  background:#eef4ff;
+  border:1.5px solid #93c5fd;
+  box-shadow:0 24px 60px rgba(21,34,59,.22);
+  display:none;
+  flex-direction:column;
+  gap:8px;
+}
+.att-search-popover.open{display:flex;}
+.att-search-input,.att-search-select{
+  width:100%;
+  height:36px;
+  padding:0 10px;
+  border-radius:10px;
+  border:1px solid #cbd5e1;
+  background:#f8fafc;
+  color:#15223b;
+  font-size:12px;
+  outline:none;
+}
+.att-search-row{display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+.att-search-results{
+  max-height:240px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+.att-search-item{
+  padding:8px 10px;
+  border-radius:10px;
+  background:#f8fafc;
+  border:1px solid #cbd5e1;
+  display:flex;
   justify-content:space-between;
-  gap:12px;
-  flex:1;
-  min-width:0;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+.att-mobile-search-slot{display:none;width:100%;}
+@media(max-width:560px){
+  .attendance-head-left .att-search-wrap{display:none;}
+  .att-mobile-search-slot{display:block;margin:2px 0 6px;}
+  .att-mobile-search-slot .att-search-btn{width:100%;justify-content:center;height:34px;}
+  .att-mobile-search-slot .att-search-popover{left:0;right:0;width:100%;}
 }
 .rec-btn-200{
   --c1:#7f1d1d;
@@ -4347,12 +4420,15 @@ textarea {
 .slip-modal {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
   background: linear-gradient(135deg, rgba(21, 34, 59, 0.86), rgba(78, 120, 255, 0.72));
   backdrop-filter: blur(8px);
   display: none;
   align-items: center;
   justify-content: center;
   padding: 14px;
+  overflow: auto;
   z-index: 9999;
 }
 
@@ -4361,9 +4437,16 @@ textarea {
 }
 
 .slip-modal-card {
-  width: min(1120px, 96vw);
+  position: relative;
+  flex: 0 0 auto;
+  margin: auto;
+  width: min(1120px, calc(100vw - 28px));
   height: min(92vh, 920px);
-  max-height: 94dvh;
+  max-width: calc(100vw - 28px);
+  max-height: calc(100dvh - 28px);
+  left: 0;
+  right: 0;
+  transform: none;
   overflow: hidden;
   background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
   color: #15223b;
@@ -4375,6 +4458,34 @@ textarea {
   gap: 10px;
 }
 
+.sv-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(78, 120, 255, 0.3);
+  background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.slip-modal-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: auto;
+  border-radius: 6px;
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
 .sv-modal-head {
   display: flex;
   justify-content: space-between;
@@ -9442,15 +9553,33 @@ function renderAttendancePage(){
   const totalJoiningDays=Math.max(0,Math.floor((today-joinDate)/86400000));
  section.innerHTML=`
     <div class="page-head attendance-page-head">
-      <div class="attendance-head-left">
+     <div class="attendance-head-left">
         <div>
           <h2>Attendance</h2>
           <p>Track your daily present, absent and leave record.</p>
         </div>
-       <button class="rec-btn-200" id="rec200" type="button" aria-label="Record" onclick="openAttendanceRecordPage()">
-          <span class="live-dot ring"></span>
-          <span>Record</span>
-        </button>
+        <div class="attendance-head-actions">
+          <div class="att-search-wrap" id="attSearchWrapPC">
+            <button type="button" class="att-search-btn" onclick="toggleAttSearchPopover('attSearchPopoverPC')">
+              <i data-lucide="search" style="width:13px;height:13px;"></i>
+              <span>Search</span>
+            </button>
+            <div class="att-search-popover" id="attSearchPopoverPC"></div>
+          </div>
+          <button class="rec-btn-200" id="rec200" type="button" aria-label="Record" onclick="openAttendanceRecordPage()">
+            <span class="live-dot ring"></span>
+            <span>Record</span>
+          </button>
+        </div>
+      </div>
+      <div class="att-mobile-search-slot">
+        <div class="att-search-wrap" id="attSearchWrapMob" style="width:100%;">
+          <button type="button" class="att-search-btn" onclick="toggleAttSearchPopover('attSearchPopoverMob')">
+            <i data-lucide="search" style="width:13px;height:13px;"></i>
+            <span>Search Leave / EL / CL / Holiday / Period</span>
+          </button>
+          <div class="att-search-popover" id="attSearchPopoverMob"></div>
+        </div>
       </div>
       <div class="attendance-summary-box">
         <div class="attendance-summary-live">
@@ -11237,6 +11366,199 @@ firebaseMessaging.onMessage(payload => {
       showToast(body);
     }
   });
+  let attSearchState = { q: "", filter: "all", period: "all", year: String(new Date().getFullYear()), month: "" };
+let lastAttendancePdfBlob = null;
+let lastAttendancePdfName = "Attendance-Record-10731.pdf";
+
+function getAttendanceSearchPool() {
+  const map = new Map();
+  (attendanceAllRows || []).forEach(r => map.set(r.attendance_date, r));
+  (attendanceRows || []).forEach(r => map.set(r.attendance_date, r));
+  return [...map.values()].sort((a, b) => String(b.attendance_date).localeCompare(String(a.attendance_date)));
+}
+
+function toggleAttSearchPopover(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const willOpen = !target.classList.contains("open");
+  document.querySelectorAll(".att-search-popover").forEach(p => p.classList.remove("open"));
+  if (willOpen) {
+    renderAttSearchPopover(target);
+    target.classList.add("open");
+  }
+}
+
+function renderAttSearchPopover(box) {
+  box.innerHTML = `
+    <input type="search" class="att-search-input" placeholder="Search leave, EL, CL, holiday, note, date..." value="${escapeHTML(attSearchState.q)}" oninput="attSearchState.q=this.value;updateAttSearchResults();">
+    <div class="att-search-row">
+      <select class="att-search-select" onchange="attSearchState.filter=this.value;updateAttSearchResults();">
+        <option value="all" ${attSearchState.filter==="all"?"selected":""}>All Records</option>
+        <option value="leave" ${attSearchState.filter==="leave"?"selected":""}>All Leave</option>
+        <option value="el" ${attSearchState.filter==="el"?"selected":""}>Earn Leave (EL)</option>
+        <option value="cl" ${attSearchState.filter==="cl"?"selected":""}>Casual Leave (CL)</option>
+        <option value="holiday" ${attSearchState.filter==="holiday"?"selected":""}>Holiday</option>
+        <option value="present" ${attSearchState.filter==="present"?"selected":""}>Present</option>
+        <option value="absent" ${attSearchState.filter==="absent"?"selected":""}>Absent</option>
+      </select>
+      <select class="att-search-select" onchange="attSearchState.period=this.value;updateAttSearchResults();">
+        <option value="all" ${attSearchState.period==="all"?"selected":""}>All Periods</option>
+        <option value="weekly" ${attSearchState.period==="weekly"?"selected":""}>Weekly</option>
+        <option value="monthly" ${attSearchState.period==="monthly"?"selected":""}>Monthly</option>
+        <option value="yearly" ${attSearchState.period==="yearly"?"selected":""}>Yearly</option>
+      </select>
+    </div>
+    <div class="att-search-row">
+      <input type="month" class="att-search-input" value="${escapeHTML(attSearchState.month)}" onchange="attSearchState.month=this.value;updateAttSearchResults();">
+      <input type="number" class="att-search-input" min="2020" max="2099" value="${escapeHTML(attSearchState.year)}" onchange="attSearchState.year=this.value;updateAttSearchResults();">
+    </div>
+    <div class="att-search-results" id="${box.id}_list"></div>
+    <div style="display:flex;gap:6px;">
+      <button type="button" class="submit-btn" style="height:34px;font-size:11px;" onclick="openFilteredAttendanceInvoiceModal()">Invoice / PDF</button>
+      <button type="button" class="att-search-btn" style="height:34px;border-radius:10px;" onclick="attSearchState={q:'',filter:'all',period:'all',year:String(new Date().getFullYear()),month:''};renderAttSearchPopover(this.closest('.att-search-popover'));">Reset</button>
+    </div>
+  `;
+  updateAttSearchResults();
+}
+
+function getFilteredAttendanceRecords() {
+  const q = attSearchState.q.trim().toLowerCase();
+  const now = new Date(); now.setHours(0,0,0,0);
+  const diffMon = now.getDay() === 0 ? 6 : now.getDay() - 1;
+  const wkStart = new Date(now); wkStart.setDate(now.getDate() - diffMon);
+  const wkEnd = new Date(wkStart); wkEnd.setDate(wkStart.getDate() + 6);
+
+  return getAttendanceSearchPool().filter(r => {
+    const dStr = String(r.attendance_date || "");
+    const dObj = new Date(dStr + "T00:00:00");
+    const status = String(r.status || "").toLowerCase();
+    const leaveType = String(r.leave_type || "").toLowerCase();
+
+    if (attSearchState.filter === "leave" && status !== "leave") return false;
+    if (attSearchState.filter === "el" && !(status === "leave" && leaveType === "el")) return false;
+    if (attSearchState.filter === "cl" && !(status === "leave" && leaveType === "cl")) return false;
+    if (attSearchState.filter === "holiday" && status !== "holiday") return false;
+    if (attSearchState.filter === "present" && status !== "present") return false;
+    if (attSearchState.filter === "absent" && status !== "absent") return false;
+
+    if (attSearchState.month && !dStr.startsWith(attSearchState.month)) return false;
+    if (attSearchState.period === "weekly" && (dObj < wkStart || dObj > wkEnd)) return false;
+    if (attSearchState.period === "monthly" && (dObj.getFullYear() !== now.getFullYear() || dObj.getMonth() !== now.getMonth())) return false;
+    if (attSearchState.period === "yearly" && String(dObj.getFullYear()) !== String(attSearchState.year || now.getFullYear())) return false;
+
+    if (!q) return true;
+    const hay = `${dStr} ${status} ${leaveType} ${r.note || ""} ${r.in_time || ""} ${r.out_time || ""}`.toLowerCase();
+    return q.split(/\s+/).every(t => hay.includes(t));
+  });
+}
+
+function updateAttSearchResults() {
+  const rows = getFilteredAttendanceRecords();
+  document.querySelectorAll(".att-search-popover.open .att-search-results").forEach(list => {
+    if (!rows.length) {
+      list.innerHTML = `<div style="font-size:11px;color:#475569;padding:8px;text-align:center;">No matching attendance record.</div>`;
+      return;
+    }
+    list.innerHTML = rows.slice(0, 40).map(r => {
+      const tag = r.status === "leave" ? `LEAVE (${r.leave_type || "CL"})` : String(r.status || "").toUpperCase();
+      return `<div class="att-search-item" onclick="openAttendanceEditor('${r.attendance_date}')">
+        <div><strong style="font-size:11px;color:#0f172a;">${formatDate(r.attendance_date)}</strong><div style="font-size:10px;color:#475569;">${escapeHTML(r.note || "-")}</div></div>
+        <span style="font-size:10px;font-weight:800;color:#1d4ed8;">${escapeHTML(tag)}</span>
+      </div>`;
+    }).join("");
+  });
+}
+
+function buildAttendancePdfDoc(rows, label) {
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const now = new Date();
+  const stamp = `${now.toLocaleDateString("en-IN")} ${now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" })}`;
+
+  doc.setFillColor(224, 242, 254);
+  doc.rect(12, 10, 186, 26, "F");
+  doc.setDrawColor(59, 130, 246);
+  doc.rect(12, 10, 186, 26, "S");
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(13);
+  doc.setTextColor(15, 23, 42);
+  doc.text("MUNITIONS INDIA LIMITED", 105, 17, { align: "center" });
+  doc.setFontSize(9);
+  doc.text("ORDNANCE FACTORY KHAMARIYA JABALPUR", 105, 22.5, { align: "center" });
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(8);
+  doc.text("Post: TENURE BASED-DANGER BUILDING WORKER  |  Personal No: 10731  |  Joined: 07/SEP/2026", 105, 28, { align: "center" });
+  doc.text(`Filter: ${label}  |  Generated: ${stamp}`, 105, 33, { align: "center" });
+
+  doc.autoTable({
+    startY: 40,
+    theme: "grid",
+    styles: { fontSize: 7.8, cellPadding: 1.8, textColor: [21, 34, 59], lineColor: [148, 163, 184] },
+    headStyles: { fillColor: [219, 234, 254], textColor: [15, 23, 42], fontStyle: "bold" },
+    head: [["Date", "Status", "Leave", "In", "Out", "Work Hr", "Late", "Note"]],
+    body: rows.length ? rows.map(r => {
+      const d = parseAttendanceRowDetails(r);
+      return [d.formattedDate, d.status, d.leaveType, d.inTime, d.outTime, d.workingHr, d.lateMin, d.note];
+    }) : [["-", "No records", "-", "-", "-", "-", "-", "-"]]
+  });
+
+  const y = Math.min(282, (doc.lastAutoTable?.finalY || 60) + 8);
+  doc.setFontSize(8);
+  doc.setTextColor(51, 65, 85);
+  doc.text("My Paisa by AK  •  @2026 Attendance Invoice & Record", 105, y, { align: "center" });
+  return doc;
+}
+
+function openFilteredAttendanceInvoiceModal() {
+  const rows = getFilteredAttendanceRecords();
+  const label = `${attSearchState.filter.toUpperCase()} | ${attSearchState.period.toUpperCase()}${attSearchState.month ? " | " + attSearchState.month : ""}`;
+  const doc = buildAttendancePdfDoc(rows, label);
+  lastAttendancePdfName = `Attendance-10731-${Date.now()}.pdf`;
+  lastAttendancePdfBlob = doc.output("blob");
+  const blobUrl = URL.createObjectURL(lastAttendancePdfBlob);
+
+  document.getElementById("salarySlipOverlay")?.remove();
+  document.body.insertAdjacentHTML("beforeend", `
+    <div class="salary-slip-overlay" id="salarySlipOverlay" style="background:rgba(15,23,42,0.72);">
+      <div class="salary-slip-window" style="background:#eef4ff;color:#15223b;">
+        <div class="salary-slip-toolbar" style="background:#e0f2fe;color:#0f172a;border-bottom:1px solid #93c5fd;">
+          <strong>Invoice / Record (10731) • ${escapeHTML(label)}</strong>
+          <div class="salary-slip-toolbar-actions">
+            <button type="button" class="slip-download" onclick="downloadLastAttendancePdf()">Download PDF</button>
+            <button type="button" onclick="shareLastAttendancePdf()">Share</button>
+            <button type="button" onclick="closeSalarySlip()">Close</button>
+          </div>
+        </div>
+        <div style="padding:12px;">
+          <iframe src="${blobUrl}" style="width:100%;height:72vh;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc;"></iframe>
+          <div style="margin-top:8px;text-align:center;font-size:11px;color:#334155;">
+            My Paisa by AK • @2026 • MUNITIONS INDIA LIMITED • ORDNANCE FACTORY KHAMARIYA JABALPUR • TENURE BASED-DANGER BUILDING WORKER • Joining: 07/SEP/2026
+          </div>
+        </div>
+      </div>
+    </div>
+  `);
+}
+
+function downloadLastAttendancePdf() {
+  if (!lastAttendancePdfBlob) return openFilteredAttendanceInvoiceModal();
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(lastAttendancePdfBlob);
+  a.download = lastAttendancePdfName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showToast("PDF downloaded.");
+}
+
+async function shareLastAttendancePdf() {
+  if (!lastAttendancePdfBlob) return openFilteredAttendanceInvoiceModal();
+  const file = new File([lastAttendancePdfBlob], lastAttendancePdfName, { type: "application/pdf" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    await navigator.share({ title: "My Paisa by AK - Attendance PDF (10731)", files: [file] });
+  } else {
+    downloadLastAttendancePdf();
+  }
+}
 
 /* =========================================================
    MOBILE LEFT-TO-RIGHT SWIPE TO OPEN/CLOSE SIDEBAR
