@@ -777,25 +777,27 @@ textarea {
       font-size: 11px;
     }
 
-    .balance-actions {
+  .balance-actions {
       display: flex;
       flex-wrap: wrap;
       justify-content: flex-end;
-      gap: 10px;
+      gap: 6px;
     }
 
     .action-btn {
-      min-height: 46px;
+      height: 36px;
+      min-height: 36px;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      padding: 9px 14px 9px 9px;
+      gap: 6px;
+      padding: 5px 10px 5px 6px;
       border: 1px solid rgba(74, 96, 129, .11);
-      border-radius: 14px;
+      border-radius: 11px;
       background: rgba(255,255,255,.90);
       color: #25344f;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
+      white-space: nowrap;
       box-shadow: 0 10px 22px rgba(40, 69, 104, .08);
       transition: .22s ease;
     }
@@ -806,11 +808,17 @@ textarea {
     }
 
     .action-icon {
-      width: 31px;
-      height: 31px;
+      width: 24px;
+      height: 24px;
+      flex: 0 0 24px;
       display: grid;
       place-items: center;
-      border-radius: 10px;
+      border-radius: 8px;
+    }
+
+    .action-icon svg {
+      width: 14px;
+      height: 14px;
     }
 
     /* =========================
@@ -1835,24 +1843,27 @@ textarea {
   --c1:#7f1d1d;
   --c2:#4a1c18;
   position:relative;
-  min-width:148px;
-  min-height:34px;
-  padding:6px 13px;
-  font-size:11px;
+  width:fit-content;
+  min-width:0;
+  min-height:0;
+  padding:4px 9px;
+  font-size:10px;
+  line-height:1.1;
   font-weight:700;
-  letter-spacing:0.35px;
+  letter-spacing:0.25px;
   color:#ffffff;
   background:linear-gradient(180deg,#3b2a2c,#271d22);
-  border:2px solid #7f1d1d;
-  border-radius:26px;
+  border:1.5px solid #7f1d1d;
+  border-radius:999px;
   cursor:pointer;
   outline:none;
   overflow:hidden;
   box-shadow:none;
   display:inline-flex;
   align-items:center;
-  gap:8px;
+  gap:5px;
   flex-shrink:0;
+  white-space:nowrap;
   animation:brownRedPulse 2.6s infinite;
   transition:transform 0.2s ease,border-radius 0.25s ease;
 }
@@ -2308,11 +2319,13 @@ textarea {
     line-height:1.15;
   }
   .attendance-page-head .rec-btn-200{
-    min-width:112px;
-    min-height:28px;
-    padding:4px 9px;
-    font-size:9px;
-    gap:5px;
+    width:fit-content;
+    min-width:0;
+    min-height:0;
+    padding:3px 7px;
+    font-size:8.5px;
+    line-height:1.1;
+    gap:4px;
     margin-top:2px;
   }
   .attendance-page-head .rec-btn-200 .live-dot{
@@ -9434,9 +9447,9 @@ function renderAttendancePage(){
           <h2>Attendance</h2>
           <p>Track your daily present, absent and leave record.</p>
         </div>
-        <button class="rec-btn-200" id="rec200" type="button" aria-label="Record status" onclick="openAttendanceRecordPage()">
+       <button class="rec-btn-200" id="rec200" type="button" aria-label="Record" onclick="openAttendanceRecordPage()">
           <span class="live-dot ring"></span>
-          <span>Brown-Red Dual</span>
+          <span>Record</span>
         </button>
       </div>
       <div class="attendance-summary-box">
