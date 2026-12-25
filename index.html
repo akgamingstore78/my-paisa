@@ -3561,7 +3561,767 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+/* =========================================================
+   SLIP VAULT (SELF SALARY SLIP VAULT)
+   ========================================================= */
+/* AFTER: Colorful gradient + vibrant glass cards matching SalaryFlow */
+.slip-vault {
+  --sv-bg: linear-gradient(135deg, #e0f7ff 0%, #ebe9ff 50%, #e4fff4 100%);
+  --sv-card: rgba(255, 255, 255, 0.92);
+  --sv-border: rgba(78, 120, 255, 0.22);
+  --sv-accent: #4e78ff;
+  --sv-accent-soft: rgba(78, 120, 255, 0.14);
+  --sv-text: #15223b;
+  --sv-muted: #5d6d85;
+  --sv-ok: #169866;
+  --sv-warn: #d97706;
+  background: var(--sv-bg);
+  color: var(--sv-text);
+  border: 1px solid var(--sv-border);
+  padding: 16px;
+  border-radius: 22px;
+}
 
+.slip-vault .slip-box {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.92));
+  border: 1px solid rgba(78, 120, 255, 0.18);
+}
+
+.slip-vault .slip-box:nth-child(1) h3 {
+  color: #0f766e;
+}
+
+.slip-vault .slip-box:nth-child(2) h3 {
+  color: #2f54d8;
+}
+
+.slip-vault .slip-box:nth-child(3) h3 {
+  color: #785af0;
+}
+
+.slip-vault .slip-field input,
+.slip-vault .slip-field select {
+  background: #ffffff;
+  color: #15223b;
+  border: 1px solid #cbd8ec;
+}
+
+.slip-vault .slip-item {
+  background: linear-gradient(135deg, #f8fbff, #f3f1ff);
+  border: 1px solid rgba(78, 120, 255, 0.18);
+}
+
+/* Violet Gloss - Upload to Vault (#svUploadBtn) */
+.slip-vault #svUploadBtn {
+  position: relative;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4e78ff, #8b5cf6);
+  border: 1.5px solid #c4b5fd;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.slip-vault #svUploadBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.slip-vault #svUploadBtn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #c4b5fd;
+  background: linear-gradient(120deg, #2e1f4f, rgba(167, 139, 250, 0.48));
+}
+
+.slip-vault #svUploadBtn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.slip-vault #svUploadBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.slip-vault .sv-btn.sv-lock-blocked {
+  opacity: 0.72;
+  cursor: not-allowed;
+  border-color: #fb7185 !important;
+  background: linear-gradient(135deg, #3b1824, #5c2235) !important;
+  color: #fecdd3 !important;
+}
+
+.slip-vault .sv-btn.sv-lock-blocked::after {
+  display: none;
+}
+
+.sv-btn-lock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+/* Emerald Gloss - Save Changes (#svSaveEditBtn) */
+.slip-vault #svSaveEditBtn {
+  position: relative;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: linear-gradient(120deg, #112b26, rgba(16, 185, 129, 0.36));
+  border: 2px solid #10b981;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.slip-vault #svSaveEditBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.slip-vault #svSaveEditBtn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #6ee7b7;
+  background: linear-gradient(120deg, #163b33, rgba(52, 211, 153, 0.48));
+}
+
+.slip-vault #svSaveEditBtn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.slip-vault #svSaveEditBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+.slip-vault .sv-btn.sv-lock-blocked {
+  opacity: 0.72;
+  cursor: not-allowed;
+  border-color: #fb7185 !important;
+  background: linear-gradient(135deg, #3b1824, #5c2235) !important;
+  color: #fecdd3 !important;
+}
+
+.slip-vault .sv-btn.sv-lock-blocked::after {
+  display: none;
+}
+
+.sv-btn-lock-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Red Gloss - Delete (#svDeleteBtn) */
+.slip-vault .sv-btn.danger,
+.slip-vault #svDeleteBtn {
+  position: relative;
+  padding: 13px 28px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ef4444, #fb7185);
+  border: 1.5px solid #fecdd3;
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-shadow: none;
+  transition: transform 0.22s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.slip-vault .sv-btn.danger::after,
+.slip-vault #svDeleteBtn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.slip-vault .sv-btn.danger:hover:not(:disabled),
+.slip-vault #svDeleteBtn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  border-color: #fca5a5;
+  background: linear-gradient(120deg, #4b1824, rgba(248, 113, 113, 0.48));
+}
+
+.slip-vault .sv-btn.danger:hover:not(:disabled)::after,
+.slip-vault #svDeleteBtn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.slip-vault .sv-btn.danger:active:not(:disabled),
+.slip-vault #svDeleteBtn:active:not(:disabled) {
+  transform: scale(0.96);
+}
+/* AFTER: Slip Vault Gloss Buttons & Orange-Gold Year Dropdown */
+.sv-year-dd {
+  --c: #f97316;
+  position: relative;
+  min-width: 158px;
+  z-index: 20;
+}
+
+.sv-year-dd.open {
+  z-index: 120;
+}
+
+.sv-year-dd-btn {
+  position: relative;
+  width: 100%;
+  height: 36px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ff9d42, #f4c94f);
+  border: 1.5px solid rgba(255, 255, 255, 0.75);
+  border-radius: 8px;
+  cursor: pointer;
+  outline: none;
+  overflow: hidden;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  transition: transform 0.2s ease, filter 0.25s ease;
+}
+
+.sv-year-dd-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.sv-year-dd-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.14);
+}
+
+.sv-year-dd-btn:hover::after {
+  left: 140%;
+}
+
+.sv-year-dd-btn:active {
+  transform: scale(0.97);
+}
+
+.sv-year-dd-arrow {
+  font-size: 12px;
+  transition: transform 0.22s ease;
+}
+
+.sv-year-dd.open .sv-year-dd-arrow {
+  transform: rotate(180deg);
+}
+
+.sv-year-dd-menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  width: 100%;
+  background: #ffffff;
+  border: 1.5px solid #f59e0b;
+  border-radius: 8px;
+  overflow: hidden;
+  display: none;
+  flex-direction: column;
+  box-shadow: none;
+}
+
+.sv-year-dd.open .sv-year-dd-menu {
+  display: flex;
+}
+
+.sv-year-dd-item {
+  padding: 9px 13px;
+  font-size: 12.5px;
+  color: #15223b;
+  cursor: pointer;
+  border-bottom: 1px solid #e6eef8;
+  transition: background 0.18s ease, color 0.18s ease, padding-left 0.18s ease;
+}
+
+.sv-year-dd-item:last-child {
+  border-bottom: none;
+}
+
+.sv-year-dd-item:hover,
+.sv-year-dd-item.active {
+  background: var(--c);
+  color: #0f172a;
+  padding-left: 18px;
+  font-weight: 700;
+}
+
+.slip-vault .sv-btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4e78ff, #8068f5);
+  border: 1.5px solid rgba(78, 120, 255, 0.35);
+  box-shadow: none;
+  transition: transform 0.2s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.slip-vault .sv-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.32) 50%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  transition: left 0.55s ease;
+  pointer-events: none;
+}
+
+.slip-vault .sv-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+.slip-vault .sv-btn:hover:not(:disabled)::after {
+  left: 140%;
+}
+
+.slip-vault #svRefreshBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  border: 1.5px solid #7dd3fc;
+}
+
+.slip-vault #svRefreshBtn:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.slip-vault #svMonthPdfBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #38bdf8);
+  border: 1.5px solid #93c5fd;
+}
+
+.slip-vault #svYearPdfBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #7c3aed, #c084fc);
+  border: 1.5px solid #e9d5ff;
+}
+
+.slip-vault #svYearImagesBtn {
+  color: #ffffff;
+  background: linear-gradient(135deg, #0d9488, #34d399);
+  border: 1.5px solid #99f6e4;
+}
+
+/* AFTER: Clean custom arrow & styling for #svYearFilter */
+#svYearFilter {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  height: 34px;
+  min-width: 92px;
+  padding: 0 30px 0 11px;
+  border-radius: 8px;
+  border: 1px solid var(--sv-border);
+  background-color: #090c12;
+  color: var(--sv-text);
+  font-size: 12px;
+  font-weight: 700;
+  outline: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23e5e7eb' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 9px center;
+  background-size: 14px 14px;
+}
+
+#svYearFilter:focus {
+  border-color: var(--sv-accent);
+}
+
+.slip-3grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 960px) {
+  .slip-3grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.slip-box {
+  background: var(--sv-card);
+  border: 1px solid var(--sv-border);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 12px;
+}
+
+.slip-box h3 {
+  margin: 0;
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  border-bottom: 1px solid var(--sv-border);
+  padding-bottom: 8px;
+}
+
+.slip-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  color: var(--sv-muted);
+}
+
+.slip-field input,
+.slip-field select {
+  background: #090c12;
+  color: var(--sv-text);
+  border: 1px solid var(--sv-border);
+  padding: 8px 10px;
+  font-size: 13px;
+  outline: none;
+  border-radius: 8px;
+}
+
+.slip-field input:focus,
+.slip-field select:focus {
+  border-color: var(--sv-accent);
+}
+
+.slip-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sv-btn {
+  background: #172033;
+  color: var(--sv-text);
+  border: 1px solid var(--sv-border);
+  padding: 8px 11px;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.sv-btn:hover:not(:disabled) {
+  border-color: var(--sv-accent);
+  background: var(--sv-accent-soft);
+}
+
+.sv-btn.primary {
+  background: var(--sv-accent);
+  border-color: var(--sv-accent);
+  color: #fff;
+}
+
+.sv-btn.danger {
+  border-color: #991b1b;
+  color: #fca5a5;
+}
+
+.sv-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.slip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.slip-item {
+  border: 1px solid var(--sv-border);
+  background: #0d121c;
+  padding: 9px 10px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.slip-item.active {
+  border-color: var(--sv-accent);
+}
+
+.slip-pdf-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  height: 34px;
+  border: 1px solid var(--sv-accent);
+  color: #fda4af;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 6px;
+}
+
+.slip-lock-tag {
+  font-size: 11px;
+  padding: 2px 6px;
+  border: 1px solid var(--sv-warn);
+  color: var(--sv-warn);
+  border-radius: 6px;
+}
+
+.slip-lock-tag.open {
+  border-color: var(--sv-ok);
+  color: var(--sv-ok);
+}
+
+.slip-modal {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(21, 34, 59, 0.86), rgba(78, 120, 255, 0.72));
+  backdrop-filter: blur(8px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+  z-index: 9999;
+}
+
+.slip-modal.open {
+  display: flex;
+}
+
+.slip-modal-card {
+  width: min(1120px, 96vw);
+  height: min(92vh, 920px);
+  max-height: 94dvh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f8fbff 0%, #eef4ff 100%);
+  color: #15223b;
+  border: 2px solid #4e78ff;
+  padding: 14px;
+  border-radius: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sv-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #4e78ff, #8068f5);
+  color: #ffffff;
+  padding: 10px 14px;
+  border-radius: 12px;
+}
+
+.sv-modal-head #svModalClose {
+  background: #ffffff;
+  color: #dc2626;
+  border: 1.5px solid #fecaca;
+  font-weight: 800;
+}
+
+.sv-zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px solid rgba(78, 120, 255, 0.25);
+}
+
+.sv-zoom-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.sv-zoom-btn {
+  height: 32px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1.5px solid #4e78ff;
+  background: linear-gradient(135deg, #38bdf8, #4e78ff);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sv-zoom-label {
+  min-width: 54px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 800;
+  color: #1e293b;
+}
+
+.sv-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1.5px solid rgba(78, 120, 255, 0.3);
+  background: repeating-conic-gradient(#e2e8f0 0% 25%, #f8fafc 0% 50%) 50% / 20px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  cursor: grab;
+}
+
+.sv-stage.dragging {
+  cursor: grabbing;
+}
+
+.slip-modal-card img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  transform-origin: center center;
+  transition: transform 0.08s ease-out;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.sv-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #e0f2fe, #ede9fe, #dcfce7);
+  border: 1.5px solid rgba(78, 120, 255, 0.25);
+}
+
+.sv-modal-actions #svModalDownloadImg {
+  background: linear-gradient(135deg, #0ea5e9, #2563eb);
+  color: #ffffff;
+  border-color: #93c5fd;
+}
+
+.sv-modal-actions #svModalDownloadPdf {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #ffffff;
+  border-color: #a7f3d0;
+}
+
+.sv-modal-actions #svModalShare {
+  background: linear-gradient(135deg, #f59e0b, #ec4899);
+  color: #ffffff;
+  border-color: #fbcfe8;
+}
+
+@media (max-width: 780px) {
+  .slip-modal {
+    padding: 6px;
+  }
+
+  .slip-modal-card {
+    width: 100%;
+    height: 97dvh;
+    max-height: 97dvh;
+    padding: 8px;
+    border-radius: 14px;
+    gap: 8px;
+  }
+
+  .sv-modal-head {
+    padding: 8px 10px;
+  }
+
+  .sv-modal-head strong {
+    font-size: 12px;
+  }
+
+  .sv-zoom-btn {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 11px;
+  }
+}
 </style>
 </head>
 
@@ -3796,6 +4556,14 @@ textarea {
     <i data-lucide="landmark"></i>
   </span>
   <span>PF Manage</span>
+</a>
+<a href="#slip-vault"
+   class="nav-item"
+   data-section="slip-vault">
+  <span class="nav-icon c-red">
+    <i data-lucide="file-badge"></i>
+  </span>
+  <span>Slip Vault</span>
 </a>
 <a href="#calculator"
    class="nav-item"
@@ -4145,6 +4913,160 @@ textarea {
     </div>
 
     <section id="sectionView" class="section-view hidden"></section>
+    <section id="slipVaultSection" class="slip-vault hidden" data-slip-vault>
+  <div class="slip-vault-head">
+    <div>
+      <strong>My Salary Slips (Self Vault)</strong>
+      <div id="svLockBanner" style="font-size:12px;color:#9ca3af;margin-top:2px;">
+        Syncing with Supabase...
+      </div>
+    </div>
+    <div class="slip-btn-row">
+  <select id="svYearFilter" aria-label="Filter year" style="display:none;"></select>
+  <div class="dd sv-year-dd" id="svYearDropdown">
+    <button class="dd-btn sv-year-dd-btn" type="button" id="svYearDropdownBtn" aria-expanded="false">
+      <span class="dd-label" id="svYearDropdownLabel">Year: 2026</span>
+      <span class="dd-arrow sv-year-dd-arrow">&#8964;</span>
+    </button>
+    <div class="dd-menu sv-year-dd-menu" id="svYearDropdownMenu"></div>
+  </div>
+  <button type="button" class="sv-btn" id="svRefreshBtn">Sync</button>
+</div>
+  </div>
+
+  <div class="slip-3grid">
+    <!-- BOX 1: UPLOAD -->
+    <form class="slip-box" id="svUploadForm">
+      <h3>1. Upload Slip</h3>
+      <label class="slip-field">
+        Month
+        <select id="svUpMonth" required>
+          <option value="1">January</option><option value="2">February</option>
+          <option value="3">March</option><option value="4">April</option>
+          <option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </label>
+      <label class="slip-field">
+        Year
+        <input type="number" id="svUpYear" min="2000" max="2100" required />
+      </label>
+      <label class="slip-field">
+        Net Salary (₹)
+        <input type="number" id="svUpSalary" step="0.01" min="0" required />
+      </label>
+      <label class="slip-field">
+        Note (optional)
+        <input type="text" id="svUpNote" maxlength="160" placeholder="e.g. Arrears / Bonus" />
+      </label>
+      <label class="slip-field">
+        Slip Photo (JPG / PNG / WEBP)
+        <input type="file" id="svUpFile" accept="image/jpeg,image/png,image/webp" required />
+      </label>
+      <button type="submit" class="sv-btn violet-gloss-vault-btn" id="svUploadBtn">Upload to Vault</button>
+    </form>
+
+    <!-- BOX 2: VIEW, DOWNLOAD & SHARE -->
+    <div class="slip-box">
+      <h3>2. View, Download & Share</h3>
+      <label class="slip-field">
+        Search (month, year, salary, note)
+        <input type="search" id="svSearchInput" placeholder="Type to filter..." />
+      </label>
+
+      <div class="slip-btn-row">
+        <button type="button" class="sv-btn" id="svMonthPdfBtn">Month PDF</button>
+        <button type="button" class="sv-btn" id="svYearPdfBtn">Year PDF</button>
+        <button type="button" class="sv-btn" id="svYearImagesBtn">12 Images</button>
+      </div>
+
+      <div class="slip-list" id="svSlipList"></div>
+    </div>
+
+    <!-- BOX 3: EDIT, REPLACE & DELETE -->
+    <form class="slip-box" id="svEditForm">
+      <h3>3. Edit Selected Slip</h3>
+      <div id="svEditStatus" style="font-size:12px;color:#9ca3af;">Select a slip from Box 2.</div>
+      <input type="hidden" id="svEditId" />
+      <label class="slip-field">
+        Month
+        <select id="svEditMonth" required>
+          <option value="1">January</option><option value="2">February</option>
+          <option value="3">March</option><option value="4">April</option>
+          <option value="5">May</option><option value="6">June</option>
+          <option value="7">July</option><option value="8">August</option>
+          <option value="9">September</option><option value="10">October</option>
+          <option value="11">November</option><option value="12">December</option>
+        </select>
+      </label>
+      <label class="slip-field">
+        Year
+        <input type="number" id="svEditYear" min="2000" max="2100" required />
+      </label>
+      <label class="slip-field">
+        Net Salary (₹)
+        <input type="number" id="svEditSalary" step="0.01" min="0" required />
+      </label>
+      <label class="slip-field">
+        Note
+        <input type="text" id="svEditNote" maxlength="160" />
+      </label>
+      <label class="slip-field">
+        Replace Photo (optional)
+        <input type="file" id="svEditFile" accept="image/jpeg,image/png,image/webp" />
+      </label>
+<div id="svItemLockNotice" style="font-size:11.5px;font-weight:700;color:#d94b61;display:none;"></div>
+      <div class="slip-btn-row">
+        <button type="submit" class="sv-btn emerald-gloss-save-btn" id="svSaveEditBtn" disabled>
+          <span class="sv-btn-lock-row">
+            <i data-lucide="save" id="svSaveIcon"></i>
+            <span id="svSaveLabel">Save Changes</span>
+          </span>
+        </button>
+        <button type="button" class="sv-btn red-gloss-delete-btn danger" id="svDeleteBtn" disabled>
+          <span class="sv-btn-lock-row">
+            <i data-lucide="trash-2" id="svDeleteIcon"></i>
+            <span id="svDeleteLabel">Delete</span>
+          </span>
+        </button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- PREVIEW / DOWNLOAD / SHARE MODAL -->
+<div class="slip-modal" id="svModal" role="dialog" aria-modal="true">
+  <div class="slip-modal-card">
+    <div class="sv-modal-head">
+      <strong id="svModalTitle">Slip Preview</strong>
+      <button type="button" class="sv-btn" id="svModalClose">Close</button>
+    </div>
+
+    <div class="sv-zoom-bar">
+      <span id="svModalMeta" style="font-size:11.5px;font-weight:700;color:#334155;">
+        Original upload size • Wheel / Pinch / Drag to zoom
+      </span>
+      <div class="sv-zoom-controls">
+        <button type="button" class="sv-zoom-btn" id="svZoomOutBtn">−</button>
+        <span class="sv-zoom-label" id="svZoomLabel">100%</span>
+        <button type="button" class="sv-zoom-btn" id="svZoomInBtn">+</button>
+        <button type="button" class="sv-zoom-btn" id="svZoomResetBtn">Fit</button>
+      </div>
+    </div>
+
+    <div class="sv-stage" id="svStage">
+      <img id="svModalImg" alt="Salary slip preview" />
+    </div>
+
+    <div class="slip-btn-row sv-modal-actions">
+      <button type="button" class="sv-btn primary" id="svModalDownloadImg">Download Image</button>
+      <button type="button" class="sv-btn" id="svModalDownloadPdf">Download PDF</button>
+      <button type="button" class="sv-btn" id="svModalShare">Share</button>
+    </div>
+  </div>
+</div>
 
   </main>
 
@@ -4376,6 +5298,8 @@ style="display:none; margin-top:8px;"
       SUPABASE_URL,
       SUPABASE_PUBLISHABLE_KEY
     );
+
+  window.supabaseClient = db;
 
 const firebaseConfig={
   apiKey:"AIzaSyDL5zhsuBWc4p0f_cb9qs1YJVc7k5MrFoo",
@@ -6083,7 +7007,9 @@ function setActiveNav(section) {
 }
 
 
-function showSection(section) {
+function showSection(section)
+
+{
 
   const dashboardView =
     document.getElementById(
@@ -6116,14 +7042,25 @@ function showSection(section) {
 
   }
 
-
-  dashboardView
+dashboardView
     .classList
     .add("hidden");
 
   sectionView
     .classList
     .remove("hidden");
+
+  const slipVaultSection = document.getElementById("slipVaultSection");
+  if (slipVaultSection) {
+    slipVaultSection.classList.toggle("hidden", section !== "slip-vault");
+  }
+  if (section === "slip-vault") {
+    dashboardView.classList.add("hidden");
+    sectionView.classList.add("hidden");
+    sectionView.innerHTML = "";
+    window.slipVaultSync?.();
+    return;
+  }
 
 
   if(section==="salary"){
@@ -6203,6 +7140,7 @@ renderOtherIncomePage();
 
     }
   );
+  
 /* ========================================
    SALARY PAGE
 ======================================== */
@@ -10679,7 +11617,801 @@ function downloadCalcInvoicePDF() {
   doc.save(`MyPaisa-Calculator-Invoice-${Date.now()}.pdf`);
   showToast("Calculator Invoice PDF downloaded!");
 }
+
+(() => {
+  const BUCKET = "salary-slips";
+  const TABLE = "salary_slips";
+  const MONTHS = [
+    "", "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
+  ];
+
+  const sb = window.supabaseClient || window.sb || window.db;
+  if (!sb) {
+    console.error("Supabase client not found on window.supabaseClient / window.sb / window.db");
+    return;
+  }
+
+  const state = {
+    userId: null,
+    slips: [],
+    selectedId: null,
+    previewSlip: null,
+    previewBlob: null,
+    previewUrl: null,
+    yearFilter: String(new Date().getFullYear()),
+    search: ""
+  };
+
+ const el = {
+    lockBanner: document.getElementById("svLockBanner"),
+    yearFilter: document.getElementById("svYearFilter"),
+    yearDropdown: document.getElementById("svYearDropdown"),
+    yearDropdownBtn: document.getElementById("svYearDropdownBtn"),
+    yearDropdownLabel: document.getElementById("svYearDropdownLabel"),
+    yearDropdownMenu: document.getElementById("svYearDropdownMenu"),
+    refreshBtn: document.getElementById("svRefreshBtn"),
+    searchInput: document.getElementById("svSearchInput"),
+    list: document.getElementById("svSlipList"),
+    uploadForm: document.getElementById("svUploadForm"),
+    upMonth: document.getElementById("svUpMonth"),
+    upYear: document.getElementById("svUpYear"),
+    upSalary: document.getElementById("svUpSalary"),
+    upNote: document.getElementById("svUpNote"),
+    upFile: document.getElementById("svUpFile"),
+    uploadBtn: document.getElementById("svUploadBtn"),
+    editForm: document.getElementById("svEditForm"),
+    editStatus: document.getElementById("svEditStatus"),
+    editId: document.getElementById("svEditId"),
+    editMonth: document.getElementById("svEditMonth"),
+    editYear: document.getElementById("svEditYear"),
+    editSalary: document.getElementById("svEditSalary"),
+    editNote: document.getElementById("svEditNote"),
+    editFile: document.getElementById("svEditFile"),
+    saveEditBtn: document.getElementById("svSaveEditBtn"),
+    deleteBtn: document.getElementById("svDeleteBtn"),
+    monthPdfBtn: document.getElementById("svMonthPdfBtn"),
+    yearPdfBtn: document.getElementById("svYearPdfBtn"),
+    yearImagesBtn: document.getElementById("svYearImagesBtn"),
+    modal: document.getElementById("svModal"),
+    modalTitle: document.getElementById("svModalTitle"),
+    modalImg: document.getElementById("svModalImg"),
+    modalClose: document.getElementById("svModalClose"),
+    modalDlImg: document.getElementById("svModalDownloadImg"),
+    modalDlPdf: document.getElementById("svModalDownloadPdf"),
+    modalShare: document.getElementById("svModalShare")
+  };
+
+  function emitToast(msg, type = "info") {
+    if (typeof window.showToast === "function") {
+      window.showToast(msg, type);
+    } else {
+      console.log(`[${type}]`, msg);
+    }
+  }
+
+  function pad2(n) {
+    return String(n).padStart(2, "0");
+  }
+
+  function extFromMime(mime) {
+    if (mime === "image/png") return "png";
+    if (mime === "image/webp") return "webp";
+    return "jpg";
+  }
+
+  function buildStoragePath(userId, year, month, file) {
+    const mime = file.type || "image/jpeg";
+    const ext = extFromMime(mime);
+    return `${userId}/${year}-${pad2(month)}-${Date.now()}.${ext}`;
+  }
+
+  function getSelectedSlip() {
+    return state.slips.find((s) => s.id === state.selectedId) || null;
+  }
+
+  function isTargetLocked(year, month, currentSlip = null) {
+    if (currentSlip && currentSlip.is_locked) return true;
+    return state.slips.some(
+      (s) => s.year === Number(year) && s.month === Number(month) && s.is_locked
+    );
+  }
+    
+    function syncLockUI() {
+      const anyLocked = state.slips.some((s) => s.is_locked);
+      const selected = getSelectedSlip();
+      const uploadBlocked = isTargetLocked(el.upYear.value, el.upMonth.value);
+      
+      el.uploadBtn.disabled = uploadBlocked;
+      el.lockBanner.textContent = anyLocked
+      ? "Some slips are locked by Admin (View/Download/Share only on locked months)."
+      : "Unlocked — full self-edit enabled.";
+      
+      const editLocked = !selected || selected.is_locked;
+      el.saveEditBtn.disabled = editLocked;
+      el.deleteBtn.disabled = editLocked;
+      [el.editMonth, el.editYear, el.editSalary, el.editNote, el.editFile].forEach((inp) => {
+        inp.disabled = editLocked;
+      });
+      
+      if (!selected) {
+        el.editStatus.textContent = "Select a slip from Box 2.";
+      } else if (selected.is_locked) {
+        el.editStatus.textContent = `Locked by Admin (${MONTHS[selected.month]} ${selected.year}).`;
+      } else {
+      el.editStatus.textContent = `Editing ${MONTHS[selected.month]} ${selected.year}.`;
+    }
+  }
+  function populateYearOptions() {
+    const nowY = new Date().getFullYear();
+  (s) => s.year === Number(year) && s.month === Number(month) && s.is_locked
+    const years = new Set([nowY, ...state.slips.map((s) => s.year)]);
+    const sorted = [...years].sort((a, b) => b - a);
+    el.yearFilter.innerHTML = sorted
+      .map((y) => `<option value="${y}">${y}</option>`)
+      .join("");
+    if (!sorted.includes(Number(state.yearFilter))) {
+      state.yearFilter = String(sorted[0] || nowY);
+    }
+    el.yearFilter.value = state.yearFilter;
+
+    if (el.yearDropdownMenu && el.yearDropdownLabel) {
+      el.yearDropdownMenu.innerHTML = sorted
+        .map((y) => {
+          const active = String(y) === String(state.yearFilter) ? "active" : "";
+          return `<div class="dd-item sv-year-dd-item ${active}" data-year="${y}">Year: ${y}</div>`;
+        })
+        .join("");
+      el.yearDropdownLabel.textContent = `Year: ${state.yearFilter}`;
+    }
+  }
+
+  function filteredSlips() {
+    const q = state.search.trim().toLowerCase();
+    const y = Number(state.yearFilter);
+    return state.slips.filter((s) => {
+      if (y && s.year !== y) return false;
+      if (!q) return true;
+      const hay = `${MONTHS[s.month]} ${s.month} ${s.year} ${s.net_salary} ${s.note}`.toLowerCase();
+      return hay.includes(q);
+    });
+  }
+
+  function renderList() {
+    const rows = filteredSlips();
+    if (!rows.length) {
+      el.list.innerHTML = `<div style="font-size:12px;color:#9ca3af;">No slips for ${state.yearFilter}.</div>`;
+      syncLockUI();
+      return;
+    }
+
+    el.list.innerHTML = rows
+      .map((s) => {
+        const active = s.id === state.selectedId ? "active" : "";
+        const lockBadge = s.is_locked
+          ? `<span class="slip-lock-tag">LOCKED</span>`
+          : `<span class="slip-lock-tag open">OPEN</span>`;
+        return `
+          <div class="slip-item ${active}" data-id="${s.id}">
+            <button type="button" class="slip-pdf-badge" data-action="preview" data-id="${s.id}" title="View Slip">PDF</button>
+            <div style="flex:1;min-width:0;cursor:pointer;" data-action="select" data-id="${s.id}">
+              <div style="font-size:13px;font-weight:600;">${MONTHS[s.month]} ${s.year} ${lockBadge}</div>
+              <div style="font-size:12px;color:#9ca3af;">Net: ₹${Number(s.net_salary).toLocaleString("en-IN")}${s.note ? ` · ${s.note}` : ""}</div>
+            </div>
+            <div class="slip-btn-row">
+              <button type="button" class="sv-btn" data-action="download" data-id="${s.id}">DL</button>
+              <button type="button" class="sv-btn" data-action="share" data-id="${s.id}">Share</button>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    syncLockUI();
+  }
+
+  async function loadMySlips() {
+    const { data: authData, error: authErr } = await sb.auth.getUser();
+    if (authErr || !authData?.user) {
+      el.lockBanner.textContent = "Sign in required to load your salary slips.";
+      return;
+    }
+    state.userId = authData.user.id;
+
+    const { data, error } = await sb
+      .from(TABLE)
+      .select("*")
+      .eq("user_id", state.userId)
+      .order("year", { ascending: false })
+      .order("month", { ascending: false });
+
+    if (error) {
+      emitToast(error.message || "Failed to load slips", "error");
+      return;
+    }
+
+    state.slips = data || [];
+    populateYearOptions();
+    renderList();
+  }
+
+  window.slipVaultSync = loadMySlips;
+
+  async function downloadSlipBlob(slip) {
+    const { data, error } = await sb.storage.from(BUCKET).download(slip.file_path);
+    if (error) throw error;
+    return data;
+  }
+
+  function triggerBlobDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function blobToDataUrl(blob) {
+    return new Promise((resolve, reject) => {
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = reject;
+      r.readAsDataURL(blob);
+    });
+  }
+
+  async function exportSlipsAsPdf(slips, filename, toastMsg) {
+    if (!slips.length) {
+      emitToast("No slips available for PDF export", "warning");
+      return;
+    }
+    const JsPDF = window.jspdf?.jsPDF;
+    if (!JsPDF) {
+      emitToast("jsPDF not loaded; downloading image instead", "warning");
+      for (const s of slips) {
+        const blob = await downloadSlipBlob(s);
+        triggerBlobDownload(blob, `slip-${s.year}-${pad2(s.month)}.${extFromMime(s.mime_type)}`);
+        await new Promise((r) => setTimeout(r, 350));
+      }
+      emitToast(toastMsg, "success");
+      return;
+    }
+
+    const doc = new JsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+    for (let i = 0; i < slips.length; i++) {
+      const s = slips[i];
+      const blob = await downloadSlipBlob(s);
+      const dataUrl = await blobToDataUrl(blob);
+      if (i > 0) doc.addPage();
+      doc.setFontSize(12);
+      doc.text(`${MONTHS[s.month]} ${s.year} | Net Salary: Rs. ${s.net_salary}`, 12, 14);
+      const fmt = s.mime_type === "image/png" ? "PNG" : "JPEG";
+      doc.addImage(dataUrl, fmt, 12, 20, 186, 255, undefined, "FAST");
+    }
+    doc.save(filename);
+    emitToast(toastMsg, "success");
+  }
+
+  const zoomState = {
+    scale: 1,
+    x: 0,
+    y: 0,
+    dragging: false,
+    startX: 0,
+    startY: 0,
+    pinchDist: 0
+  };
+
+  const svStage = document.getElementById("svStage");
+  const svModalMeta = document.getElementById("svModalMeta");
+  const svZoomLabel = document.getElementById("svZoomLabel");
+  const svZoomInBtn = document.getElementById("svZoomInBtn");
+  const svZoomOutBtn = document.getElementById("svZoomOutBtn");
+  const svZoomResetBtn = document.getElementById("svZoomResetBtn");
+
+  function applyZoomTransform() {
+    if (!el.modalImg) return;
+    el.modalImg.style.transform = `translate(${zoomState.x}px, ${zoomState.y}px) scale(${zoomState.scale})`;
+    if (svZoomLabel) svZoomLabel.textContent = `${Math.round(zoomState.scale * 100)}%`;
+  }
+
+  function resetZoomTransform() {
+    zoomState.scale = 1;
+    zoomState.x = 0;
+    zoomState.y = 0;
+    applyZoomTransform();
+  }
+
+  function setZoomScale(nextScale) {
+    zoomState.scale = Math.min(5, Math.max(1, Number(nextScale.toFixed(2))));
+    if (zoomState.scale === 1) {
+      zoomState.x = 0;
+      zoomState.y = 0;
+    }
+    applyZoomTransform();
+  }
+
+  svZoomInBtn?.addEventListener("click", () => setZoomScale(zoomState.scale + 0.35));
+  svZoomOutBtn?.addEventListener("click", () => setZoomScale(zoomState.scale - 0.35));
+  svZoomResetBtn?.addEventListener("click", resetZoomTransform);
+
+  svStage?.addEventListener("wheel", (e) => {
+    e.preventDefault();
+    const delta = e.deltaY < 0 ? 0.25 : -0.25;
+    setZoomScale(zoomState.scale + delta);
+  }, { passive: false });
+
+  svStage?.addEventListener("pointerdown", (e) => {
+    if (zoomState.scale <= 1) return;
+    zoomState.dragging = true;
+    zoomState.startX = e.clientX - zoomState.x;
+    zoomState.startY = e.clientY - zoomState.y;
+    svStage.classList.add("dragging");
+    svStage.setPointerCapture?.(e.pointerId);
+  });
+
+  svStage?.addEventListener("pointermove", (e) => {
+    if (!zoomState.dragging) return;
+    zoomState.x = e.clientX - zoomState.startX;
+    zoomState.y = e.clientY - zoomState.startY;
+    applyZoomTransform();
+  });
+
+  const stopStageDrag = () => {
+    zoomState.dragging = false;
+    svStage?.classList.remove("dragging");
+  };
+  svStage?.addEventListener("pointerup", stopStageDrag);
+  svStage?.addEventListener("pointercancel", stopStageDrag);
+
+  svStage?.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) {
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      zoomState.pinchDist = Math.hypot(dx, dy);
+    }
+  }, { passive: true });
+
+  svStage?.addEventListener("touchmove", (e) => {
+    if (e.touches.length === 2 && zoomState.pinchDist > 0) {
+      e.preventDefault();
+      const dx = e.touches[0].clientX - e.touches[1].clientX;
+      const dy = e.touches[0].clientY - e.touches[1].clientY;
+      const dist = Math.hypot(dx, dy);
+      setZoomScale(zoomState.scale * (dist / zoomState.pinchDist));
+      zoomState.pinchDist = dist;
+    }
+  }, { passive: false });
+
+  el.modalImg?.addEventListener("dblclick", () => {
+    if (zoomState.scale > 1) resetZoomTransform();
+    else setZoomScale(2.2);
+  });
+
+  async function openPreview(slip) {
+    const blob = await downloadSlipBlob(slip);
+    if (state.previewUrl) URL.revokeObjectURL(state.previewUrl);
+    state.previewSlip = slip;
+    state.previewBlob = blob;
+    state.previewUrl = URL.createObjectURL(blob);
+    el.modalTitle.textContent = `${MONTHS[slip.month]} ${slip.year} — Net ₹${Number(slip.net_salary).toLocaleString("en-IN")}`;
+    const kb = (blob.size / 1024).toFixed(1);
+    if (svModalMeta) svModalMeta.textContent = `Uploaded size: ${kb} KB • Wheel / Pinch / Double-click to zoom`;
+    resetZoomTransform();
+    el.modalImg.onload = () => {
+      if (svModalMeta) {
+        svModalMeta.textContent = `Resolution: ${el.modalImg.naturalWidth}×${el.modalImg.naturalHeight}px • ${kb} KB`;
+      }
+    };
+    el.modalImg.src = state.previewUrl;
+    el.modal.classList.add("open");
+  }
+
+ el.modalClose.addEventListener("click", () => {
+  resetZoomTransform();
+  el.modal.classList.remove("open");
+});
+
+el.modal.addEventListener("click", (e) => {
+  if (e.target === el.modal) {
+    resetZoomTransform();
+    el.modal.classList.remove("open");
+  }
+});
+
+  async function shareSlip(slip) {
+    const blob = await downloadSlipBlob(slip);
+    const ext = extFromMime(slip.mime_type);
+    const file = new File([blob], `salary-slip-${slip.year}-${pad2(slip.month)}.${ext}`, {
+      type: slip.mime_type || "image/jpeg"
+    });
+
+    if (navigator.canShare && navigator.canShare({ files: [file] })) {
+      await navigator.share({
+        title: `Salary Slip ${MONTHS[slip.month]} ${slip.year}`,
+        text: `Net Salary: ₹${slip.net_salary}`,
+        files: [file]
+      });
+      emitToast("Slip shared", "success");
+    } else {
+      triggerBlobDownload(blob, file.name);
+      emitToast("Direct share unsupported here; slip downloaded", "info");
+    }
+  }
+
+  el.refreshBtn.addEventListener("click", loadMySlips);
+  el.yearFilter.addEventListener("change", (e) => {
+    state.yearFilter = e.target.value;
+    renderList();
+  });
+
+  el.yearDropdownBtn?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const open = el.yearDropdown.classList.toggle("open");
+    el.yearDropdownBtn.setAttribute("aria-expanded", String(open));
+  });
+
+  el.yearDropdownMenu?.addEventListener("click", (e) => {
+    const item = e.target.closest("[data-year]");
+    if (!item) return;
+    state.yearFilter = item.dataset.year;
+    el.yearFilter.value = state.yearFilter;
+    el.yearDropdown.classList.remove("open");
+    el.yearDropdownBtn.setAttribute("aria-expanded", "false");
+    populateYearOptions();
+    renderList();
+  });
+
+  document.addEventListener("click", (e) => {
+    if (el.yearDropdown && !el.yearDropdown.contains(e.target)) {
+      el.yearDropdown.classList.remove("open");
+      el.yearDropdownBtn?.setAttribute("aria-expanded", "false");
+    }
+  });
+  el.searchInput.addEventListener("input", (e) => {
+    state.search = e.target.value;
+    renderList();
+  });
+  [el.upMonth, el.upYear].forEach((i) => i.addEventListener("change", syncLockUI));
+
+  el.uploadForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!state.userId) return;
+    const month = Number(el.upMonth.value);
+    const year = Number(el.upYear.value);
+    const netSalary = Number(el.upSalary.value);
+    const note = el.upNote.value.trim();
+    const file = el.upFile.files?.[0];
+    if (!file) return;
+
+    if (isTargetLocked(year, month)) {
+      emitToast("This month slip is locked by Admin", "warning");
+      return;
+    }
+
+    const filePath = buildStoragePath(state.userId, year, month, file);
+    const { error: upErr } = await sb.storage.from(BUCKET).upload(filePath, file, {
+      upsert: false,
+      contentType: file.type || "image/jpeg"
+    });
+    if (upErr) {
+      emitToast(upErr.message || "Upload failed", "error");
+      return;
+    }
+
+    const { error: dbErr } = await sb.from(TABLE).upsert(
+      {
+        user_id: state.userId,
+        month,
+        year,
+        net_salary: netSalary,
+        file_path: filePath,
+        mime_type: file.type || "image/jpeg",
+        note
+      },
+      { onConflict: "user_id,year,month" }
+    );
+
+    if (dbErr) {
+      emitToast(dbErr.message || "Database save failed", "error");
+      return;
+    }
+
+    el.uploadForm.reset();
+    el.upYear.value = String(new Date().getFullYear());
+    emitToast("Slip uploaded successfully", "success");
+    await loadMySlips();
+  });
+
+  el.list.addEventListener("click", async (e) => {
+    const target = e.target.closest("[data-action]");
+    if (!target) return;
+    const slip = state.slips.find((s) => s.id === target.dataset.id);
+    if (!slip) return;
+
+    const action = target.dataset.action;
+    if (action === "select") {
+      state.selectedId = slip.id;
+      el.editId.value = slip.id;
+      el.editMonth.value = String(slip.month);
+      el.editYear.value = String(slip.year);
+      el.editSalary.value = String(slip.net_salary);
+      el.editNote.value = slip.note || "";
+      renderList();
+    } else if (action === "preview") {
+      await openPreview(slip);
+    } else if (action === "download") {
+      const blob = await downloadSlipBlob(slip);
+      triggerBlobDownload(blob, `slip-${slip.year}-${pad2(slip.month)}.${extFromMime(slip.mime_type)}`);
+      emitToast("This month slip download successfully", "success");
+    } else if (action === "share") {
+      await shareSlip(slip);
+    }
+  });
+
+  el.editForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const slip = getSelectedSlip();
+    if (!slip || slip.is_locked) {
+      emitToast("Locked slip cannot be edited", "warning");
+      return;
+    }
+
+    const month = Number(el.editMonth.value);
+    const year = Number(el.editYear.value);
+    const netSalary = Number(el.editSalary.value);
+    const note = el.editNote.value.trim();
+    const newFile = el.editFile.files?.[0];
+    let filePath = slip.file_path;
+    let mimeType = slip.mime_type;
+
+    if (newFile) {
+      filePath = buildStoragePath(state.userId, year, month, newFile);
+      mimeType = newFile.type || "image/jpeg";
+      const { error: upErr } = await sb.storage.from(BUCKET).upload(filePath, newFile, {
+        upsert: false,
+        contentType: mimeType
+      });
+      if (upErr) {
+        emitToast(upErr.message || "Replace upload failed", "error");
+        return;
+      }
+    }
+
+    const { error } = await sb
+      .from(TABLE)
+      .update({ month, year, net_salary: netSalary, note, file_path: filePath, mime_type: mimeType })
+      .eq("id", slip.id)
+      .eq("user_id", state.userId);
+
+    if (error) {
+      emitToast(error.message || "Update failed", "error");
+      return;
+    }
+
+    el.editFile.value = "";
+    emitToast("Slip updated successfully", "success");
+    await loadMySlips();
+  });
+
+  el.deleteBtn.addEventListener("click", async () => {
+    const slip = getSelectedSlip();
+    if (!slip || slip.is_locked) return;
+
+    await sb.storage.from(BUCKET).remove([slip.file_path]).catch(() => {});
+    const { error } = await sb.from(TABLE).delete().eq("id", slip.id).eq("user_id", state.userId);
+    if (error) {
+      emitToast(error.message || "Delete failed", "error");
+      return;
+    }
+
+    state.selectedId = null;
+    el.editForm.reset();
+    emitToast("Slip deleted", "success");
+    await loadMySlips();
+  });
+
+  el.monthPdfBtn.addEventListener("click", async () => {
+    const selected = getSelectedSlip() || filteredSlips()[0];
+    if (!selected) return emitToast("Select a month slip first", "warning");
+    await exportSlipsAsPdf(
+      [selected],
+      `salary-slip-${selected.year}-${pad2(selected.month)}.pdf`,
+      "This month slip download successfully"
+    );
+  });
+
+  el.yearPdfBtn.addEventListener("click", async () => {
+    const rows = filteredSlips().slice().sort((a, b) => a.month - b.month);
+    await exportSlipsAsPdf(
+      rows,
+      `salary-slips-${state.yearFilter}.pdf`,
+      `Year ${state.yearFilter} PDF download successfully`
+    );
+  });
+
+  el.yearImagesBtn.addEventListener("click", async () => {
+    const rows = filteredSlips().slice().sort((a, b) => a.month - b.month);
+    if (!rows.length) return emitToast("No slips for image export", "warning");
+    for (const s of rows) {
+      const blob = await downloadSlipBlob(s);
+      triggerBlobDownload(blob, `slip-${s.year}-${pad2(s.month)}.${extFromMime(s.mime_type)}`);
+      await new Promise((r) => setTimeout(r, 400));
+    }
+    emitToast(`${rows.length} slip images downloaded`, "success");
+  });
+
+  el.modalDlImg.addEventListener("click", () => {
+    if (!state.previewSlip || !state.previewBlob) return;
+    const s = state.previewSlip;
+    triggerBlobDownload(state.previewBlob, `slip-${s.year}-${pad2(s.month)}.${extFromMime(s.mime_type)}`);
+    emitToast("This month slip download successfully", "success");
+  });
+  el.modalDlPdf.addEventListener("click", async () => {
+    if (!state.previewSlip) return;
+    const s = state.previewSlip;
+    await exportSlipsAsPdf([s], `slip-${s.year}-${pad2(s.month)}.pdf`, "This month slip download successfully");
+  });
+  el.modalShare.addEventListener("click", async () => {
+    if (state.previewSlip) await shareSlip(state.previewSlip);
+  });
+
+  el.upYear.value = String(new Date().getFullYear());
+  loadMySlips();
+})();
+function canUserEditSlip(row){
+  const m=String(row?.lock_mode||"none").toLowerCase();
+  return m!=="edit" && m!=="both";
+}
+function canUserDeleteSlip(row){
+  const m=String(row?.lock_mode||"none").toLowerCase();
+  return m!=="delete" && m!=="both";
+}
+function applyUserSlipLockState(row){
+  const mode=String(row?.lock_mode||"none").toLowerCase();
+  const canEdit=canUserEditSlip(row);
+  const canDel=canUserDeleteSlip(row);
+  const notice=document.getElementById("svItemLockNotice");
+  const saveBtn=document.getElementById("svSaveEditBtn");
+  const delBtn=document.getElementById("svDeleteBtn");
+  if(saveBtn)saveBtn.disabled=!row || !canEdit;
+  if(delBtn)delBtn.disabled=!row || !canDel;
+  if(notice){
+    if(!row || mode==="none"){
+      notice.style.display="none";
+      notice.textContent="";
+    }else{
+      const msg=mode==="both"?"Locked by Admin: Edit & Delete disabled (View/Share/Download allowed)"
+        :mode==="edit"?"Locked by Admin: Edit disabled (Delete/View/Share/Download allowed)"
+        :"Locked by Admin: Delete disabled (Edit/View/Share/Download allowed)";
+      notice.textContent=msg;
+      notice.style.display="block";
+    }
+  }
+}
+const USER_LOCK_MSG = "Admin lock: No edit";
+
+function getUserSlipLockState(row, vaultLocked = false) {
+  const mode = String(row?.lock_mode || "none").toLowerCase();
+  const isVaultLocked = Boolean(vaultLocked);
+  const editBlocked = isVaultLocked || mode === "edit" || mode === "both";
+  const deleteBlocked = isVaultLocked || mode === "delete" || mode === "both";
+  const uploadBlocked = isVaultLocked;
+  return { mode, isVaultLocked, editBlocked, deleteBlocked, uploadBlocked };
+}
+
+function setButtonBlockIcon(btnId, iconId, labelId, blocked, defaultIcon, defaultText, blockedText) {
+  const btn = document.getElementById(btnId);
+  const icon = document.getElementById(iconId);
+  const label = document.getElementById(labelId);
+  if (!btn) return;
+
+  btn.classList.toggle("sv-lock-blocked", blocked);
+  btn.dataset.blocked = blocked ? "1" : "0";
+  btn.setAttribute("aria-disabled", blocked ? "true" : "false");
+
+  if (label) label.textContent = blocked ? blockedText : defaultText;
+  if (icon) {
+    icon.setAttribute("data-lucide", blocked ? "ban" : defaultIcon);
+  }
+}
+
+function applySlipVaultLockUI(selectedRow, vaultLocked) {
+  const state = getUserSlipLockState(selectedRow, vaultLocked);
+
+  const upBtn = document.getElementById("svUploadBtn");
+  const upFile = document.getElementById("svUpFile");
+  if (upBtn) {
+    upBtn.disabled = state.uploadBlocked;
+    upBtn.classList.toggle("sv-lock-blocked", state.uploadBlocked);
+    upBtn.textContent = state.uploadBlocked ? "Upload Locked (Admin)" : "Upload to Vault";
+  }
+  if (upFile) upFile.disabled = state.uploadBlocked;
+
+  const hasSelection = Boolean(selectedRow);
+  const editFile = document.getElementById("svEditFile");
+  if (editFile) editFile.disabled = !hasSelection || state.editBlocked;
+
+  const saveBtn = document.getElementById("svSaveEditBtn");
+  const delBtn = document.getElementById("svDeleteBtn");
+  if (saveBtn) saveBtn.disabled = !hasSelection;
+  if (delBtn) delBtn.disabled = !hasSelection;
+
+  setButtonBlockIcon(
+    "svSaveEditBtn",
+    "svSaveIcon",
+    "svSaveLabel",
+    hasSelection && state.editBlocked,
+    "save",
+    "Save Changes",
+    "Blocked"
+  );
+
+  setButtonBlockIcon(
+    "svDeleteBtn",
+    "svDeleteIcon",
+    "svDeleteLabel",
+    hasSelection && state.deleteBlocked,
+    "trash-2",
+    "Delete",
+    "Blocked"
+  );
+
+  const notice = document.getElementById("svItemLockNotice");
+  if (notice) {
+    if (state.isVaultLocked) {
+      notice.style.display = "block";
+      notice.textContent = `${USER_LOCK_MSG} (Vault locked)`;
+    } else if (hasSelection && (state.editBlocked || state.deleteBlocked)) {
+      notice.style.display = "block";
+      notice.textContent = `${USER_LOCK_MSG} (${state.mode})`;
+    } else {
+      notice.style.display = "none";
+      notice.textContent = "";
+    }
+  }
+
+  if (window.lucide?.createIcons) lucide.createIcons();
+}
+
+function bindSlipVaultLockGuards(getSelectedRow, getVaultLocked) {
+  const uploadForm = document.getElementById("svUploadForm");
+  const editForm = document.getElementById("svEditForm");
+  const delBtn = document.getElementById("svDeleteBtn");
+
+  uploadForm?.addEventListener("submit", (e) => {
+    if (getVaultLocked()) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showToast(USER_LOCK_MSG);
+    }
+  }, true);
+
+  editForm?.addEventListener("submit", (e) => {
+    const row = getSelectedRow();
+    const st = getUserSlipLockState(row, getVaultLocked());
+    if (st.editBlocked) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showToast(USER_LOCK_MSG);
+    }
+  }, true);
+
+  delBtn?.addEventListener("click", (e) => {
+    const row = getSelectedRow();
+    const st = getUserSlipLockState(row, getVaultLocked());
+    if (st.deleteBlocked) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      showToast(USER_LOCK_MSG);
+    }
+  }, true);
+}
 </script>
+
 <!-- AI Calculator Invoice Preview Modal -->
 <div id="calcInvoiceModal" class="calc-invoice-backdrop" onclick="if(event.target===this) closeCalcInvoiceModal()">
   <div class="calc-invoice-modal">

@@ -8,9 +8,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <title>My Paisa - Admin</title>
-<link rel="manifest" href="/manifest.json">
-<link rel="icon" href="/icons/icon-192.png">
-<link rel="apple-touch-icon" href="/icons/icon-192.png">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,8 +63,9 @@ svg{display:block}
 .page-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:18px}
 .page-head h2{font-size:26px;letter-spacing:-.8px}
 .page-head p{margin-top:5px;color:#8190a5;font-size:11px}
-.page-action{min-height:42px;padding:0 14px;border:0;border-radius:13px;color:#fff;font-size:11px;font-weight:800;background:linear-gradient(115deg,#20bfbf,#4e78ff 58%,#8068f5);box-shadow:0 12px 26px rgba(78,120,255,.18);display:inline-flex;align-items:center;gap:7px}
-.page-action svg{width:16px;height:16px}
+.toast-notif-btn{min-height:40px;padding:0 13px;border:1px solid #dce6f3;border-radius:12px;background:#ffffff;color:#253956;font-size:11px;font-weight:700;box-shadow:0 4px 12px rgba(35,56,96,.05);display:inline-flex;align-items:center;gap:7px;transition:.18s ease}
+.toast-notif-btn:hover{background:#f8fbff;border-color:#c6d5ea}
+.toast-notif-btn svg{width:15px;height:15px;color:#4a5c78}
 .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px}
 .stat-card{min-height:118px;padding:17px;border:1px solid rgba(71,95,133,.09);border-radius:20px;box-shadow:var(--shadow-sm);position:relative;overflow:hidden}
 .stat-card small{color:#7e8ba0;font-size:10px;font-weight:600}
@@ -279,6 +280,35 @@ textarea.form-control{padding:12px;min-height:90px;resize:vertical}
 .admin-full-summary div{padding:9px}
 .admin-full-summary strong{font-size:12px}
 }
+.notif-page-card{padding:20px;border-radius:20px;border:1px solid var(--border);background:rgba(255,255,255,.92);box-shadow:var(--shadow-sm)}
+.notif-page-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+.notif-back-btn{height:36px;padding:0 12px;border:1px solid #dce6f3;border-radius:10px;background:#f8fbff;color:#253956;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.notif-back-btn svg{width:14px;height:14px}
+.vault-lock-pill{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-size:11px;font-weight:800}
+.vault-lock-pill.locked{color:#d94b61;background:#fff0f2;border:1px solid #ffd5dc}
+.vault-lock-pill.unlocked{color:#168c60;background:#e8fbf2;border:1px solid #c9f2df}
+.sv-lock-wrap{position:relative;display:inline-flex;align-items:center}
+.sv-lock-btn{width:30px;height:30px;border:0;border-radius:9px;display:grid;place-items:center;background:#eef3ff;color:#3f6cf5}
+.sv-lock-btn.is-locked{background:#fff0f2;color:#d94b61;border:1px solid #ffd5dc}
+.sv-lock-menu{position:absolute;right:0;top:36px;z-index:80;min-width:148px;padding:5px;border-radius:11px;background:#fff;border:1px solid #dce6f3;box-shadow:0 12px 28px rgba(21,34,59,.14);display:none;flex-direction:column;gap:2px}
+.sv-lock-menu.open{display:flex}
+.sv-lock-menu button{border:0;background:transparent;padding:7px 10px;border-radius:8px;text-align:left;font-size:11px;font-weight:700;color:#253956;display:flex;align-items:center;gap:7px}
+.sv-lock-menu button:hover{background:#f2f6ff;color:#2f54d8}
+.sv-lock-tag{font-size:10px;font-weight:800;padding:2px 7px;border-radius:999px;background:#fff0f2;color:#d94b61;margin-left:6px}
+.vault-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:980px){.vault-grid{grid-template-columns:1fr}}
+.vault-box{border:1px solid var(--border);border-radius:16px;padding:14px;background:#fff;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px}
+.vault-box h3{font-size:14px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+.vault-list{display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto}
+.vault-item{border:1px solid var(--border);border-radius:12px;padding:10px;background:#f8fbff;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vault-item.active{border-color:var(--blue);background:#eef4ff}
+.vault-thumb{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#e6eef8;flex:0 0 auto}
+.vault-actions{display:flex;gap:6px;flex-wrap:wrap}
+.vault-preview-backdrop{position:fixed;inset:0;z-index:4500;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(21,34,59,.78);backdrop-filter:blur(8px)}
+.vault-preview-backdrop.open{display:flex}
+.vault-preview-card{width:min(960px,96vw);height:min(88vh,820px);background:#fff;border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.vault-stage{flex:1;min-height:0;overflow:hidden;border-radius:12px;border:1px solid var(--border);background:#f1f5f9;display:flex;align-items:center;justify-content:center;position:relative;cursor:grab}
+.vault-stage img{max-width:100%;max-height:100%;object-fit:contain;user-select:none}
 </style>
 </head>
 <body>
@@ -346,6 +376,7 @@ textarea.form-control{padding:12px;min-height:90px;resize:vertical}
 <span class="nav-icon c-green"><i data-lucide="calendar-days"></i></span>
 <span>Attendance</span>
 </a>
+
 <a class="nav-item" href="#transactions" data-section="transactions">
 <span class="nav-icon c-blue"><i data-lucide="list"></i></span>
 <span>All Transactions</span>
@@ -354,6 +385,11 @@ textarea.form-control{padding:12px;min-height:90px;resize:vertical}
 <span class="nav-icon c-cyan"><i data-lucide="landmark"></i></span>
 <span>PF Manage</span>
 </a>
+<a class="nav-item" href="#slip-vault" data-section="slip-vault">
+<span class="nav-icon c-purple"><i data-lucide="file-badge"></i></span>
+<span>Slip Vault</span>
+</a>
+
 
 <div class="nav-label">Insights</div>
 
@@ -362,7 +398,9 @@ textarea.form-control{padding:12px;min-height:90px;resize:vertical}
 <span>Reports</span>
 </a>
 
+
 <div class="nav-label">Account</div>
+
 
 <a class="nav-item" href="index.html">
 <span class="nav-icon c-cyan"><i data-lucide="house"></i></span>
@@ -389,6 +427,10 @@ textarea.form-control{padding:12px;min-height:90px;resize:vertical}
 </div>
 
 <div class="top-actions">
+
+<button class="icon-btn" onclick="triggerAdminNotification('My Paisa Admin Alert', 'Attendance, salary aur financial records updated hain.')" title="Send Test Notification">
+<i data-lucide="bell"></i>
+</button>
 
 <button class="icon-btn" onclick="reloadData()" title="Refresh">
 <i data-lucide="refresh-cw"></i>
@@ -467,6 +509,18 @@ let otherIncomeRows=[];
 let expenseRows=[];
 let savingRows=[];
 let attendanceRows=[];
+let slipVaultRows=[];
+let slipVaultLocked=false;
+const SLIP_LOCK_LABELS={
+  none:"Unlocked",
+  delete:"Del Lock",
+  edit:"Edit Lock",
+  both:"Both Lock"
+};
+function normalizeSlipLockMode(row){
+  const m=String(row?.lock_mode||"none").toLowerCase();
+  return ["none","delete","edit","both"].includes(m)?m:"none";
+}
 let autoAttendanceEnabled=false;
 let activeSection="dashboard";
 let attendanceCalendarYear=new Date().getFullYear();
@@ -540,6 +594,22 @@ item.dataset.section===activeSection
 )
 );
 
+}
+
+function renderSection(){
+if(activeSection==="dashboard")renderDashboard();
+else if(activeSection==="salary")renderSalary();
+else if(activeSection==="other-income")renderOtherIncomeAdmin();
+else if(activeSection==="expenses")renderExpenses();
+else if(activeSection==="savings")renderSavings();
+else if(activeSection==="attendance")renderAttendance();
+else if(activeSection==="transactions")renderAdminTransactions();
+else if(activeSection==="pf")renderAdminPF();
+else if(activeSection==="slip-vault")renderAdminSlipVault();
+else if(activeSection==="reports")renderReports();
+else if(activeSection==="notifications")renderNotificationPage();
+else renderDashboard();
+lucide.createIcons();
 }
 
 async function checkLogin(){
@@ -755,7 +825,9 @@ otherIncomeResult,
 expenseResult,
 savingResult,
 attendanceResult,
-settingsResult
+settingsResult,
+slipVaultResult,
+vaultLockResult
 ]=
 await Promise.all([
 
@@ -830,14 +902,22 @@ ascending:false
 ),
 
 db
-.from(
-"attendance_settings"
-)
+.from("attendance_settings")
 .select("auto_attendance")
-.eq(
-"user_id",
-currentUser.id
-)
+.eq("user_id",currentUser.id)
+.maybeSingle(),
+
+db
+.from("salary_slips")
+.select("*")
+.eq("user_id",currentUser.id)
+.order("year",{ascending:false})
+.order("month",{ascending:false}),
+
+db
+.from("slip_vault_settings")
+.select("is_locked")
+.eq("user_id",currentUser.id)
 .maybeSingle()
 
 ]);
@@ -863,6 +943,13 @@ return;
 
 }
 
+if(slipVaultResult.error){
+console.warn("Slip vault table warning:",slipVaultResult.error);
+}
+if(vaultLockResult.error){
+console.warn("Slip vault settings table warning:",vaultLockResult.error);
+}
+
 salaryRows=salaryResult.data||[];
 otherIncomeRows=otherIncomeResult.data||[];
 expenseRows=expenseResult.data||[];
@@ -876,8 +963,10 @@ attendanceResult.data || [];
 autoAttendanceEnabled=
 settingsResult.data?.auto_attendance===true;
 
-renderSection();
+slipVaultRows=slipVaultResult.error?[]:(slipVaultResult.data||[]);
+slipVaultLocked=vaultLockResult.error?false:(vaultLockResult.data?.is_locked===true);
 
+renderSection();
 }
 
 async function reloadData(){
@@ -898,10 +987,9 @@ async function toggleAutoAttendance(){
     showToast("Auto attendance update failed: "+error.message);
     return;
   }
-
   autoAttendanceEnabled=newValue;
 
-  if(autoAttendanceEnabled){
+ if(autoAttendanceEnabled){
     const success=await applyAdminAutoAttendance();
     if(!success)return;
   }
@@ -915,181 +1003,73 @@ async function toggleAutoAttendance(){
   await loadAllData();
 }
 
-async function applyAdminAutoAttendance(){
-  const joiningDate=new Date(2026,8,7);
-  const today=new Date();
-
-  today.setHours(0,0,0,0);
-
-  const todayString=
-    `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;
-
-  const existingResult=
-    await db
-      .from("attendance")
-      .select("attendance_date,status")
-      .eq("user_id",currentUser.id)
-      .gte("attendance_date","2026-09-07")
-      .lte("attendance_date",todayString);
-
-  if(existingResult.error){
-    console.error(existingResult.error);
-    showToast(
-      "Auto attendance error: "+
-      existingResult.error.message
-    );
-    return false;
-  }
-
-  const existingDates=
-    new Set(
-      (existingResult.data||[])
-        .map(row=>row.attendance_date)
-    );
-
-  const rows=[];
-
-  for(
-    let date=new Date(joiningDate);
-    date<=today;
-    date.setDate(date.getDate()+1)
-  ){
-    if(date.getDay()===0)continue;
-
-    const dateString=
-      `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,"0")}-${String(date.getDate()).padStart(2,"0")}`;
-
-    if(existingDates.has(dateString))continue;
-
-   rows.push({
-      user_id:currentUser.id,
-      attendance_date:dateString,
-      status:"present",
-      in_time:"-",
-      out_time:"-",
-      working_hr:null,
-      late_min:null,
-      note:"Auto Present",
-      updated_at:new Date().toISOString()
-    });
-  }
-
-  if(!rows.length)return true;
-
-  const{error}=
-    await db
-      .from("attendance")
-      .upsert(
-        rows,
-        {
-          onConflict:"user_id,attendance_date"
-        }
-      );
-
-  if(error){
-    console.error(error);
-    showToast(
-      "Auto attendance error: "+
-      error.message
-    );
-    return false;
-  }
-
-  return true;
+function isNationalHolidayRow(row){
+  const status=String(row?.status || "").trim().toLowerCase();
+  const note=String(row?.note || "").trim().toUpperCase();
+  return status==="nh" || status==="national_holiday" || /\bNH\b|NATIONAL\s*HOLIDAY/.test(note);
 }
 
-function renderSection(){
-
-setActiveNav();
-
-if(
-activeSection==="dashboard"
-)
-renderDashboard();
-
-if(activeSection==="salary")renderSalary();
-if(activeSection==="other-income")renderOtherIncomeAdmin();
-if(activeSection==="expenses")renderExpenses();
-if(activeSection==="savings")renderSavings();
-if(activeSection==="attendance")renderAttendance();
-if(activeSection==="transactions")renderAdminTransactions();
-if(activeSection==="pf")renderAdminPF();
-if(activeSection==="reports")renderReports();
-
-lucide.createIcons();
-
+function isSundayDateStr(dateStr){
+  if(!dateStr)return false;
+  const parts=String(dateStr).split("-");
+  if(parts.length!==3)return false;
+  const dt=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+  return dt.getDay()===0;
 }
 
-function sum(rows){
+function calculateAttendancePaySummary(rows, perDayRate=0){
+  const safeRows=Array.isArray(rows) ? rows : [];
+  const rate=Number(perDayRate || 0);
 
-return rows.reduce(
-(total,row)=>
-total+
-Number(
-row.amount || 0
-),
-0
-);
+  let presentCount=0;       // Normal present + Sunday present (NH & Leave NOT counted here)
+  let sundayPresentCount=0; // Only Sunday with status === "present"
+  let leaveCount=0;         // Leave days (not in presentCount, paisa added)
+  let nhCount=0;            // NH days (not in presentCount, paisa added)
+  let absentCount=0;        // Absent days (paisa not added)
 
-}
+  for(const row of safeRows){
+    const status=String(row?.status || "").trim().toLowerCase();
+    const isSunday=isSundayDateStr(row?.attendance_date);
+    const isNH=isNationalHolidayRow(row);
 
-function totals(){
+    if(isNH){
+      nhCount++;
+    }else if(status==="present"){
+      presentCount++;
+      if(isSunday){
+        sundayPresentCount++;
+      }
+    }else if(status==="leave"){
+      leaveCount++;
+    }else if(status==="absent"){
+      absentCount++;
+    }
+  }
 
-const totalSalary=
-sum(
-salaryRows
-);
+  // Paisa banega: Present (including Sunday present) + Leave + NH
+  const payableDays=presentCount+leaveCount+nhCount;
+  const totalPayableAmount=payableDays*rate;
 
-const totalExpenses=
-sum(
-expenseRows
-);
-
-const totalSavings=
-sum(
-savingRows
-);
-
-const balanceSavings=
-sum(
-savingRows.filter(
-row=>
-(
-row.funding_type ||
-"balance"
-)==="balance"
-)
-);
-
-return{
-totalSalary,
-totalExpenses,
-totalSavings,
-available:
-totalSalary-
-totalExpenses-
-balanceSavings
-};
-
+  return{
+    presentCount,
+    sundayPresentCount,
+    leaveCount,
+    nhCount,
+    absentCount,
+    payableDays,
+    totalPayableAmount
+  };
 }
 
 function renderDashboard(){
-
-const total=
-totals();
-
-const present=
-attendanceRows.filter(
-row=>
-row.status==="present"
-).length;
-
-const absent=
-attendanceRows.filter(
-row=>
-row.status==="absent" ||
-row.status==="leave"
-).length;
+const totalSalary=salaryRows.reduce((s,r)=>s+Number(r.amount||0),0);
+const totalExpenses=expenseRows.reduce((s,r)=>s+Number(r.amount||0),0);
+const totalSavings=savingRows.reduce((s,r)=>s+Number(r.amount||0),0);
+const totalOtherIncome=otherIncomeRows.reduce((s,r)=>s+Number(r.amount||0),0);
+const available=totalSalary+totalOtherIncome-totalExpenses-totalSavings;
+const present=attendanceRows.filter(r=>r.status==="present").length;
+const absent=attendanceRows.filter(r=>r.status==="absent").length;
+const total={totalSalary,totalExpenses,totalSavings,available};
 
 document
 .getElementById(
@@ -1108,13 +1088,13 @@ from one place.
 </div>
 
 <button
-class="page-action"
-onclick="reloadData()"
+type="button"
+class="toast-notif-btn"
+onclick="handleToastNotificationClick()"
 >
-<i data-lucide="refresh-cw"></i>
-Refresh Data
+<i data-lucide="bell"></i>
+Toast Notification
 </button>
-
 </div>
 
 <div class="stats-grid">
@@ -1529,7 +1509,6 @@ ${renderSavingTable()}
 `;
 
 }
-
 function renderAttendance(){
 
 const present=
@@ -1916,122 +1895,7 @@ ${money(row.amount)}
 
 }
 
-function renderAttendanceTable(){
 
-const query=
-(
-document
-.getElementById("attendanceSearch")
-?.value || ""
-)
-.toLowerCase()
-.trim();
-
-const month=
-document
-.getElementById("attendanceMonth")
-?.value || "";
-
-const rows=
-attendanceRows.filter(row=>{
-const matchesMonth=
-!month ||
-String(row.attendance_date || "").startsWith(month);
-
-if(!matchesMonth)return false;
-if(!query)return true;
-
-const metrics=
-getAttendanceRowDisplay(row);
-
-const hay=
-[
-row.attendance_date,
-dateFmt(row.attendance_date),
-row.status,
-metrics.inTime,
-metrics.outTime,
-metrics.workingHr,
-metrics.lateMin,
-row.note
-]
-.join(" ")
-.toLowerCase();
-
-return hay.includes(query);
-});
-
-return tableWrap(
-rows,
-"attendance",
-row=>{
-const metrics=
-getAttendanceRowDisplay(row);
-
-return `
-
-<td>
-${dateFmt(row.attendance_date)}
-</td>
-
-<td>
-
-<span class="badge ${
-row.status==="present"
-?
-"b-green"
-:
-row.status==="absent"
-?
-"b-red"
-:
-row.status==="holiday"
-?
-"b-purple"
-:
-"b-orange"
-}">
-
-${cap(row.status)}
-
-</span>
-
-</td>
-
-<td>
-${esc(metrics.inTime)}
-</td>
-
-<td>
-${esc(metrics.outTime)}
-</td>
-
-<td>
-<strong>${esc(metrics.workingHr)}</strong>
-</td>
-
-<td>
-<span class="${metrics.lateMin!=="-"?"amount-red":""}">${esc(metrics.lateMin)}</span>
-</td>
-
-<td>
-${esc(row.note || "-")}
-</td>
-
-`;
-},
-`
-<th>Date</th>
-<th>Status</th>
-<th>In Time</th>
-<th>Out Time</th>
-<th>Working Hr</th>
-<th>Late Min</th>
-<th>Note</th>
-`
-);
-
-}
 
 function tableWrap(
 rows,
@@ -3081,16 +2945,18 @@ let table;
 let payload;
 
 if(type==="salary"){
+const existingRow=getRow("salary",id)||{};
+const companyVal=document.getElementById("editCompanyName").value.trim();
 table="salary_entries";
 payload={
 amount:Number(document.getElementById("editAmount").value||0),
-source:"Monthly Salary",
+source:companyVal || existingRow.source || "Monthly Salary",
 salary_date:document.getElementById("editDate").value,
 salary_month:document.getElementById("editSalaryMonth").value,
 employee_name:document.getElementById("editEmployeeName").value.trim(),
 employee_id:document.getElementById("editEmployeeId").value.trim(),
 designation:document.getElementById("editDesignation").value.trim(),
-company_name:document.getElementById("editCompanyName").value.trim(),
+company_name:companyVal,
 monthly_basic_salary:Number(document.getElementById("editMonthlyBasic").value||0),
 salary_divisor:Number(document.getElementById("editSalaryDivisor").value||26),
 basic_salary:Number(document.getElementById("editBasicSalary").value||0),
@@ -3498,11 +3364,13 @@ toast.classList.remove(
 );
 
 }
+function sum(rows){
+return (Array.isArray(rows)?rows:[]).reduce((acc,r)=>acc+Number(r?.amount||0),0);
+}
 
 function money(
 number
 ){
-
 return new Intl.NumberFormat(
 "en-IN",
 {
@@ -3919,6 +3787,545 @@ ${selectedAttendanceDate?`<button type="button" class="date-chip-clear" onclick=
 </div>
 `;
 }
+async function triggerAdminNotification(title = "My Paisa Admin", body = "New admin update available.") {
+  if (!("Notification" in window)) {
+    showToast("Browser notifications supported nahi hain");
+    return;
+  }
+
+  let permission = Notification.permission;
+  if (permission === "default") {
+    permission = await Notification.requestPermission();
+  }
+
+  if (permission !== "granted") {
+    showToast("Notification permission blocked/denied hai");
+    return;
+  }
+
+  const reg = await navigator.serviceWorker?.getRegistration();
+  if (reg?.active) {
+    reg.active.postMessage({
+      type: "SHOW_LOCAL_NOTIFICATION",
+      title,
+      body,
+      tag: "my-paisa-admin",
+      url: "index.html"
+    });
+    showToast("Notification sent");
+    return;
+  }
+
+  new Notification(title, { body });
+  showToast("Notification displayed");
+}
+function openNotificationPage() {
+  activeSection = "notifications";
+  setActiveNav();
+  renderNotificationPage();
+  lucide.createIcons();
+}
+
+function renderNotificationPage() {
+  document.getElementById("content").innerHTML = `
+    <div class="page-head">
+      <div>
+        <h2>Toast Notification</h2>
+        <p>Dedicated notification page.</p>
+      </div>
+      <button type="button" class="notif-back-btn" onclick="backFromNotificationPage()">
+        <i data-lucide="arrow-left"></i>
+        Back to Dashboard
+      </button>
+    </div>
+
+    <div class="notif-page-card">
+      <div class="notif-page-top">
+        <h3>Notification Center</h3>
+      </div>
+      <div class="empty">
+        <strong>Notifications Page Ready</strong>
+        <span>Notification controls yahan add kiye jayenge.</span>
+      </div>
+    </div>
+  `;
+}
+
+function backFromNotificationPage() {
+  activeSection = "dashboard";
+  renderSection();
+}
+function handleToastNotificationClick() {
+  openNotificationPage();
+}
+async function applyAdminAutoAttendance(){
+  if(!currentUser)return false;
+  const todayStr=new Date().toISOString().slice(0,10);
+  const existing=attendanceRows.find(r=>String(r.attendance_date)===todayStr);
+  if(existing)return true;
+
+  const {error}=await db.from("attendance").upsert({
+    user_id:currentUser.id,
+    attendance_date:todayStr,
+    status:"present",
+    in_time:"8:00 AM",
+    out_time:"4:55 PM",
+    note:"Auto attendance (Admin)",
+    updated_at:new Date().toISOString()
+  },{onConflict:"user_id,attendance_date"});
+
+  if(error){
+    console.error(error);
+    showToast("Auto attendance failed: "+error.message);
+    return false;
+  }
+  return true;
+}
+async function toggleSlipVaultLock(){
+  if(!currentUser){
+    showToast("Please login first");
+    return;
+  }
+
+  const nextLocked = !slipVaultLocked;
+
+  const { data, error } = await db
+    .from("slip_vault_settings")
+    .upsert(
+      {
+        user_id: currentUser.id,
+        is_locked: nextLocked,
+        updated_at: new Date().toISOString()
+      },
+      { onConflict: "user_id" }
+    )
+    .select("is_locked")
+    .maybeSingle();
+
+  if(error){
+    console.error("Slip vault lock error:", error);
+    if(error.code === "PGRST205"){
+      showToast("Table 'slip_vault_settings' missing hai. Supabase SQL me create karein.");
+    }else if(error.code === "42501"){
+      showToast("RLS policy block kar rahi hai: slip_vault_settings me user_id policy add karein.");
+    }else{
+      showToast("Lock update failed: " + error.message);
+    }
+    return;
+  }
+
+  slipVaultLocked = typeof data?.is_locked === "boolean" ? data.is_locked : nextLocked;
+  showToast(slipVaultLocked ? "Slip Vault Locked for User" : "Slip Vault Unlocked for User");
+  await renderAdminSlipVault();
+}
+async function getSlipSignedUrl(filePath){
+  if(!filePath)return "";
+  const {data,error}=await db.storage.from("salary-slips").createSignedUrl(filePath,300);
+  return error?"":(data?.signedUrl||"");
+}
+
+let selectedAdminSlipId = null;
+let adminVaultZoom = 1;
+let adminVaultPan = { x: 0, y: 0 };
+let adminVaultPreviewRow = null;
+let adminVaultPreviewUrl = "";
+
+const MONTH_NAMES = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
+];
+
+function monthOptionsHtml(selected = 1){
+  return MONTH_NAMES.map((name, i) =>
+    `<option value="${i+1}" ${Number(selected)===i+1?"selected":""}>${name}</option>`
+  ).join("");
+}
+
+async function renderAdminSlipVault(){
+  const nowYear = new Date().getFullYear();
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h2>Slip Vault Admin</h2>
+        <p>Admin side se hi Upload, View, Edit/Replace aur Delete karein.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <span class="vault-lock-pill ${slipVaultLocked?"locked":"unlocked"}">
+          ${slipVaultLocked?"LOCKED":"UNLOCKED"}
+        </span>
+        <button type="button" class="admin-report-btn primary" onclick="toggleSlipVaultLock()">
+          <i data-lucide="${slipVaultLocked?"unlock":"lock"}"></i>
+          ${slipVaultLocked?"Unlock Vault":"Lock Vault"}
+        </button>
+      </div>
+    </div>
+
+    <div class="vault-grid">
+      <!-- 1. UPLOAD -->
+      <form class="vault-box" id="adminSvUploadForm" onsubmit="handleAdminSlipUpload(event)">
+        <h3>1. Upload Slip</h3>
+        <div class="form-group">
+          <label>Month</label>
+          <select class="form-control" id="adminSvUpMonth" required>${monthOptionsHtml(new Date().getMonth()+1)}</select>
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <input class="form-control" type="number" id="adminSvUpYear" min="2000" max="2100" value="${nowYear}" required>
+        </div>
+        <div class="form-group">
+          <label>Net Salary (₹)</label>
+          <input class="form-control" type="number" id="adminSvUpSalary" step="0.01" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Note (optional)</label>
+          <input class="form-control" type="text" id="adminSvUpNote" maxlength="160" placeholder="e.g. Arrears / Bonus">
+        </div>
+        <div class="form-group">
+          <label>Slip Photo (JPG / PNG / WEBP)</label>
+          <input class="form-control" type="file" id="adminSvUpFile" accept="image/jpeg,image/png,image/webp" required>
+        </div>
+        <button type="submit" class="submit-btn" id="adminSvUploadBtn">Upload to Vault</button>
+      </form>
+
+      <!-- 2. VIEW, DOWNLOAD & SHARE -->
+      <div class="vault-box">
+        <h3>2. View, Download & Share</h3>
+        <input class="form-control" type="search" id="adminSvSearch" placeholder="Search month, year, note..." oninput="renderAdminSlipList()">
+        <div class="vault-list" id="adminVaultList">
+          <div class="empty"><strong>Loading slips...</strong></div>
+        </div>
+      </div>
+
+      <!-- 3. EDIT, REPLACE & DELETE -->
+      <form class="vault-box" id="adminSvEditForm" onsubmit="handleAdminSlipEdit(event)">
+        <h3>3. Edit Selected Slip</h3>
+        <div id="adminSvEditStatus" style="font-size:12px;color:#75829b;">Box 2 se koi slip select karein.</div>
+        <input type="hidden" id="adminSvEditId">
+        <div class="form-group">
+          <label>Month</label>
+          <select class="form-control" id="adminSvEditMonth" required>${monthOptionsHtml(1)}</select>
+        </div>
+        <div class="form-group">
+          <label>Year</label>
+          <input class="form-control" type="number" id="adminSvEditYear" min="2000" max="2100" required>
+        </div>
+        <div class="form-group">
+          <label>Net Salary (₹)</label>
+          <input class="form-control" type="number" id="adminSvEditSalary" step="0.01" min="0" required>
+        </div>
+        <div class="form-group">
+          <label>Note</label>
+          <input class="form-control" type="text" id="adminSvEditNote" maxlength="160">
+        </div>
+        <div class="form-group">
+          <label>Replace Photo (optional)</label>
+          <input class="form-control" type="file" id="adminSvEditFile" accept="image/jpeg,image/png,image/webp">
+        </div>
+        <div class="vault-actions">
+          <button type="submit" class="admin-report-btn primary" id="adminSvSaveBtn" disabled>Save Changes</button>
+          <button type="button" class="admin-report-btn" id="adminSvDelBtn" style="color:#d94b61;border-color:#ffd5dc" disabled onclick="deleteSelectedAdminSlip()">Delete</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- PREVIEW MODAL -->
+    <div class="vault-preview-backdrop" id="adminVaultModal" onclick="closeAdminSlipModal()">
+      <div class="vault-preview-card" onclick="event.stopPropagation()">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <strong id="adminVaultModalTitle">Slip Preview</strong>
+          <div class="vault-actions">
+            <button type="button" class="admin-report-btn" onclick="zoomAdminSlip(-0.2)">-</button>
+            <span id="adminVaultZoomLabel" style="font-size:12px;font-weight:700;padding:0 6px">100%</span>
+            <button type="button" class="admin-report-btn" onclick="zoomAdminSlip(0.2)">+</button>
+            <button type="button" class="admin-report-btn" onclick="resetAdminSlipZoom()">Fit</button>
+            <button type="button" class="admin-report-btn" onclick="closeAdminSlipModal()">Close</button>
+          </div>
+        </div>
+        <div class="vault-stage" id="adminVaultStage">
+          <img id="adminVaultModalImg" alt="Slip Preview">
+        </div>
+        <div class="vault-actions">
+          <button type="button" class="admin-report-btn primary" onclick="downloadAdminSlipImage()">Download Image</button>
+          <button type="button" class="admin-report-btn" onclick="downloadAdminSlipPdf()">Download PDF</button>
+          <button type="button" class="admin-report-btn" onclick="shareAdminSlip()">Share</button>
+        </div>
+      </div>
+    </div>
+  `;
+  lucide.createIcons();
+  await renderAdminSlipList();
+  if (selectedAdminSlipId) selectAdminSlipForEdit(selectedAdminSlipId);
+}
+async function renderAdminSlipList(){
+  const listEl = document.getElementById("adminVaultList");
+  if (!listEl) return;
+  const q = (document.getElementById("adminSvSearch")?.value || "").trim().toLowerCase();
+  const rows = slipVaultRows.filter(r => {
+    const mName = MONTH_NAMES[(Number(r.month)||1)-1] || "";
+    return `${mName} ${r.month} ${r.year} ${r.net_salary||r.salary||""} ${r.note||""}`.toLowerCase().includes(q);
+  });
+
+  if (!rows.length) {
+    listEl.innerHTML = `<div class="empty"><strong>No matching slips</strong></div>`;
+    return;
+  }
+const items = await Promise.all(rows.map(async row => {
+    const filePath = row.file_path || row.storage_path || "";
+    const url = await getSlipSignedUrl(filePath);
+    const active = String(row.id) === String(selectedAdminSlipId);
+    const mName = MONTH_NAMES[(Number(row.month)||1)-1] || row.month;
+    const lockMode = normalizeSlipLockMode(row);
+    const isLocked = lockMode !== "none";
+    const safeId = esc(row.id);
+    return `
+      <div class="vault-item ${active?"active":""}" onclick="selectAdminSlipForEdit('${safeId}')">
+        <div style="display:flex;align-items:center;gap:10px;min-width:0">
+          ${url?`<img class="vault-thumb" src="${url}" alt="Slip">`:`<div class="vault-thumb"></div>`}
+          <div style="min-width:0">
+            <strong style="font-size:13px">${esc(mName)} ${esc(row.year)}</strong>
+            ${isLocked?`<span class="sv-lock-tag">${esc(SLIP_LOCK_LABELS[lockMode])}</span>`:""}
+            <div style="font-size:12px;color:#169866;font-weight:700">${money(row.net_salary||row.salary||0)}</div>
+            <div style="font-size:11px;color:#75829b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(row.note||"-")}</div>
+          </div>
+        </div>
+        <div class="vault-actions" onclick="event.stopPropagation()">
+          <div class="sv-lock-wrap">
+            <button type="button" class="sv-lock-btn ${isLocked?"is-locked":""}" title="Lock / Unlock (${esc(SLIP_LOCK_LABELS[lockMode])})" onclick="toggleSlipLockMenu('${safeId}')">
+              <i data-lucide="${isLocked?"lock":"unlock"}"></i>
+            </button>
+            <div class="sv-lock-menu" id="svLockMenu-${safeId}">
+              <button type="button" onclick="setSlipLockMode('${safeId}','none')"><i data-lucide="unlock"></i> Unlock</button>
+              <button type="button" onclick="setSlipLockMode('${safeId}','delete')"><i data-lucide="trash-2"></i> Del Lock</button>
+              <button type="button" onclick="setSlipLockMode('${safeId}','edit')"><i data-lucide="pencil"></i> Edit Lock</button>
+              <button type="button" onclick="setSlipLockMode('${safeId}','both')"><i data-lucide="shield-alert"></i> Both Lock</button>
+            </div>
+          </div>
+          <button type="button" class="row-btn edit-btn" title="View" onclick="openAdminSlipPreview('${safeId}')">
+            <i data-lucide="eye"></i>
+          </button>
+          <button type="button" class="row-btn delete-btn" title="Delete" onclick="deleteSlipVaultRow('${safeId}','${esc(filePath)}')">
+            <i data-lucide="trash-2"></i>
+          </button>
+        </div>
+      </div>`;
+  }));
+  listEl.innerHTML = items.join("");
+  lucide.createIcons();
+}
+function toggleSlipLockMenu(id){
+  document.querySelectorAll(".sv-lock-menu.open").forEach(el=>{
+    if(el.id!==`svLockMenu-${id}`)el.classList.remove("open");
+  });
+  document.getElementById(`svLockMenu-${id}`)?.classList.toggle("open");
+}
+
+async function setSlipLockMode(id,mode){
+  if(!currentUser)return;
+  if(!["none","delete","edit","both"].includes(mode))return;
+  const {data,error}=await db
+    .from("salary_slips")
+    .update({lock_mode:mode,updated_at:new Date().toISOString()})
+    .eq("id",id)
+    .eq("user_id",currentUser.id)
+    .select()
+    .single();
+  if(error){
+    showToast("Lock update failed: "+error.message);
+    return;
+  }
+  slipVaultRows=slipVaultRows.map(r=>String(r.id)===String(id)?data:r);
+  showToast(`Slip set to ${SLIP_LOCK_LABELS[mode]}`);
+  await renderAdminSlipList();
+}
+function selectAdminSlipForEdit(id){
+  const row = slipVaultRows.find(r => String(r.id) === String(id));
+  if (!row) return;
+  selectedAdminSlipId = row.id;
+  document.getElementById("adminSvEditId").value = row.id;
+  document.getElementById("adminSvEditMonth").value = Number(row.month) || 1;
+  document.getElementById("adminSvEditYear").value = Number(row.year) || new Date().getFullYear();
+  document.getElementById("adminSvEditSalary").value = Number(row.net_salary ?? row.salary ?? 0);
+  document.getElementById("adminSvEditNote").value = row.note || "";
+  document.getElementById("adminSvEditStatus").textContent = `Editing: ${MONTH_NAMES[(Number(row.month)||1)-1]||row.month} ${row.year}`;
+  document.getElementById("adminSvSaveBtn").disabled = false;
+  document.getElementById("adminSvDelBtn").disabled = false;
+  renderAdminSlipList();
+}
+
+async function handleAdminSlipUpload(e){
+  e.preventDefault();
+  if (!currentUser) return;
+  const file = document.getElementById("adminSvUpFile").files[0];
+  if (!file) { showToast("Select a slip image"); return; }
+
+  const month = Number(document.getElementById("adminSvUpMonth").value);
+  const year = Number(document.getElementById("adminSvUpYear").value);
+  const netSalary = Number(document.getElementById("adminSvUpSalary").value || 0);
+  const note = document.getElementById("adminSvUpNote").value.trim() || null;
+  const ext = (file.name.split(".").pop() || "jpg").toLowerCase();
+  const filePath = `${currentUser.id}/${year}-${String(month).padStart(2,"0")}-${Date.now()}.${ext}`;
+
+  const btn = document.getElementById("adminSvUploadBtn");
+  btn.disabled = true;
+  btn.textContent = "Uploading...";
+
+  const up = await db.storage.from("salary-slips").upload(filePath, file, { upsert: false });
+  if (up.error) {
+    btn.disabled = false; btn.textContent = "Upload to Vault";
+    showToast("Upload failed: " + up.error.message);
+    return;
+  }
+
+  const ins = await db.from("salary_slips").insert({
+    user_id: currentUser.id,
+    month, year,
+    net_salary: netSalary,
+    note,
+    file_path: filePath
+  }).select().single();
+
+  btn.disabled = false; btn.textContent = "Upload to Vault";
+  if (ins.error) { showToast("DB save failed: " + ins.error.message); return; }
+
+  slipVaultRows.unshift(ins.data);
+  selectedAdminSlipId = ins.data.id;
+  document.getElementById("adminSvUploadForm").reset();
+  document.getElementById("adminSvUpYear").value = new Date().getFullYear();
+  showToast("Slip uploaded from Admin");
+  renderAdminSlipVault();
+}
+
+async function handleAdminSlipEdit(e){
+  e.preventDefault();
+  const id = document.getElementById("adminSvEditId").value;
+  const existing = slipVaultRows.find(r => String(r.id) === String(id));
+  if (!existing || !currentUser) return;
+
+  const month = Number(document.getElementById("adminSvEditMonth").value);
+  const year = Number(document.getElementById("adminSvEditYear").value);
+  const netSalary = Number(document.getElementById("adminSvEditSalary").value || 0);
+  const note = document.getElementById("adminSvEditNote").value.trim() || null;
+  const newFile = document.getElementById("adminSvEditFile").files[0];
+
+  let filePath = existing.file_path || existing.storage_path || "";
+  if (newFile) {
+    const ext = (newFile.name.split(".").pop() || "jpg").toLowerCase();
+    const nextPath = `${currentUser.id}/${year}-${String(month).padStart(2,"0")}-${Date.now()}.${ext}`;
+    const up = await db.storage.from("salary-slips").upload(nextPath, newFile, { upsert: false });
+    if (up.error) { showToast("Replace upload failed: " + up.error.message); return; }
+    if (filePath) await db.storage.from("salary-slips").remove([filePath]);
+    filePath = nextPath;
+  }
+
+  const upd = await db.from("salary_slips")
+    .update({ month, year, net_salary: netSalary, note, file_path: filePath, updated_at: new Date().toISOString() })
+    .eq("id", id).eq("user_id", currentUser.id).select().single();
+
+  if (upd.error) { showToast("Update failed: " + upd.error.message); return; }
+  slipVaultRows = slipVaultRows.map(r => String(r.id) === String(id) ? upd.data : r);
+  showToast("Slip updated");
+  renderAdminSlipVault();
+}
+
+async function deleteSelectedAdminSlip(){
+  const id = document.getElementById("adminSvEditId").value;
+  const row = slipVaultRows.find(r => String(r.id) === String(id));
+  if (!row) return;
+  await deleteSlipVaultRow(row.id, row.file_path || row.storage_path || "");
+  selectedAdminSlipId = null;
+}
+
+async function deleteSlipVaultRow(id,filePath){
+  if(!confirm("Delete this slip from Vault?"))return;
+  if(filePath)await db.storage.from("salary-slips").remove([filePath]);
+  const {error}=await db.from("salary_slips").delete().eq("id",id).eq("user_id",currentUser.id);
+  if(error){showToast("Delete failed: "+error.message);return;}
+  slipVaultRows=slipVaultRows.filter(r=>String(r.id)!==String(id));
+  if(String(selectedAdminSlipId)===String(id))selectedAdminSlipId=null;
+  showToast("Slip deleted");
+  renderAdminSlipVault();
+}
+
+async function openAdminSlipPreview(id){
+  const row = slipVaultRows.find(r => String(r.id) === String(id));
+  if (!row) return;
+  const filePath = row.file_path || row.storage_path || "";
+  const url = await getSlipSignedUrl(filePath);
+  if (!url) { showToast("Preview URL unavailable"); return; }
+
+  adminVaultPreviewRow = row;
+  adminVaultPreviewUrl = url;
+  adminVaultZoom = 1;
+  adminVaultPan = { x: 0, y: 0 };
+
+  document.getElementById("adminVaultModalTitle").textContent =
+    `${MONTH_NAMES[(Number(row.month)||1)-1]||row.month} ${row.year} — ${money(row.net_salary||row.salary||0)}`;
+  const img = document.getElementById("adminVaultModalImg");
+  img.src = url;
+  applyAdminSlipTransform();
+  document.getElementById("adminVaultModal").classList.add("open");
+}
+
+function closeAdminSlipModal(){
+  document.getElementById("adminVaultModal")?.classList.remove("open");
+}
+
+function zoomAdminSlip(delta){
+  adminVaultZoom = Math.min(4, Math.max(0.5, Number((adminVaultZoom + delta).toFixed(2))));
+  applyAdminSlipTransform();
+}
+
+function resetAdminSlipZoom(){
+  adminVaultZoom = 1;
+  adminVaultPan = { x: 0, y: 0 };
+  applyAdminSlipTransform();
+}
+
+function applyAdminSlipTransform(){
+  const img = document.getElementById("adminVaultModalImg");
+  const lbl = document.getElementById("adminVaultZoomLabel");
+  if (img) img.style.transform = `translate(${adminVaultPan.x}px, ${adminVaultPan.y}px) scale(${adminVaultZoom})`;
+  if (lbl) lbl.textContent = `${Math.round(adminVaultZoom * 100)}%`;
+}
+
+function downloadAdminSlipImage(){
+  if (!adminVaultPreviewUrl || !adminVaultPreviewRow) return;
+  const a = document.createElement("a");
+  a.href = adminVaultPreviewUrl;
+  a.download = `Slip-${adminVaultPreviewRow.year}-${adminVaultPreviewRow.month}.jpg`;
+  a.click();
+}
+
+async function downloadAdminSlipPdf(){
+  if (!adminVaultPreviewUrl || !adminVaultPreviewRow || !window.jspdf?.jsPDF) {
+    showToast("PDF library not loaded");
+    return;
+  }
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const resp = await fetch(adminVaultPreviewUrl);
+  const blob = await resp.blob();
+  const dataUrl = await new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.readAsDataURL(blob);
+  });
+  const fmt = blob.type.includes("png") ? "PNG" : "JPEG";
+  doc.text(`Salary Slip - ${adminVaultPreviewRow.month}/${adminVaultPreviewRow.year}`, 14, 14);
+  doc.addImage(dataUrl, fmt, 14, 20, 182, 240, undefined, "FAST");
+  doc.save(`Slip-${adminVaultPreviewRow.year}-${adminVaultPreviewRow.month}.pdf`);
+}
+
+async function shareAdminSlip(){
+  if (!adminVaultPreviewUrl) return;
+  if (navigator.share) {
+    try { await navigator.share({ title: "Salary Slip", url: adminVaultPreviewUrl }); return; } catch (_) {}
+  }
+  await navigator.clipboard?.writeText(adminVaultPreviewUrl);
+  showToast("Link copied");
+}
+
 </script>
 
 </body>
