@@ -3575,6 +3575,10 @@ textarea {
   --sv-muted: #5d6d85;
   --sv-ok: #169866;
   --sv-warn: #d97706;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  overflow-x: clip;
   background: var(--sv-bg);
   color: var(--sv-text);
   border: 1px solid var(--sv-border);
@@ -3582,7 +3586,24 @@ textarea {
   border-radius: 22px;
 }
 
+.slip-vault-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+  min-width: 0;
+}
+
+.slip-vault-head > div:first-child {
+  min-width: 0;
+  flex: 1 1 180px;
+}
 .slip-vault .slip-box {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background:
     linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(244, 248, 255, 0.92));
   border: 1px solid rgba(78, 120, 255, 0.18);
@@ -3608,6 +3629,8 @@ textarea {
 }
 
 .slip-vault .slip-item {
+  min-width: 0;
+  max-width: 100%;
   background: linear-gradient(135deg, #f8fbff, #f3f1ff);
   border: 1px solid rgba(78, 120, 255, 0.18);
 }
@@ -3802,7 +3825,8 @@ textarea {
 .sv-year-dd {
   --c: #f97316;
   position: relative;
-  min-width: 158px;
+  min-width: 120px;
+  flex: 0 1 158px;
   z-index: 20;
 }
 
@@ -4007,6 +4031,7 @@ textarea {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
+  min-width: 0;
 }
 
 @media (max-width: 960px) {
@@ -4016,6 +4041,9 @@ textarea {
 }
 
 .slip-box {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   background: var(--sv-card);
   border: 1px solid var(--sv-border);
   padding: 14px;
@@ -4061,8 +4089,8 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+  min-width: 0;
 }
-
 .sv-btn {
   background: #172033;
   color: var(--sv-text);
@@ -4104,6 +4132,8 @@ textarea {
 }
 
 .slip-item {
+  min-width: 0;
+  max-width: 100%;
   border: 1px solid var(--sv-border);
   background: #0d121c;
   padding: 9px 10px;
@@ -4113,7 +4143,6 @@ textarea {
   align-items: center;
   gap: 8px;
 }
-
 .slip-item.active {
   border-color: var(--sv-accent);
 }
@@ -4322,6 +4351,61 @@ textarea {
     font-size: 11px;
   }
 }
+@media (max-width: 780px) {
+  .slip-vault {
+    padding: 12px 10px;
+    border-radius: 16px;
+  }
+
+  .slip-vault-head {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .slip-vault-head .slip-btn-row {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sv-year-dd {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .slip-box {
+    padding: 11px;
+    border-radius: 12px;
+  }
+
+  .slip-field input,
+  .slip-field select {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .slip-item {
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .slip-item .slip-btn-row {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .slip-vault #svUploadBtn,
+  .slip-vault #svSaveEditBtn,
+  .slip-vault .sv-btn.danger,
+  .slip-vault #svDeleteBtn {
+    width: 100%;
+    padding: 11px 14px;
+    font-size: 13px;
+  }
+}
+ 
 </style>
 </head>
 
